@@ -554,11 +554,11 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <returns>PaginatedGroupAuditLogList</returns>
-        PaginatedGroupAuditLogList GetGroupAuditLogs(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default);
+        PaginatedGroupAuditLogList GetGroupAuditLogs(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default);
 
         /// <summary>
         /// Get Group Audit Logs
@@ -572,11 +572,11 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <returns>ApiResponse of PaginatedGroupAuditLogList</returns>
-        ApiResponse<PaginatedGroupAuditLogList> GetGroupAuditLogsWithHttpInfo(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default);
+        ApiResponse<PaginatedGroupAuditLogList> GetGroupAuditLogsWithHttpInfo(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default);
         /// <summary>
         /// Get Group Bans
         /// </summary>
@@ -1847,12 +1847,12 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedGroupAuditLogList</returns>
-        System.Threading.Tasks.Task<PaginatedGroupAuditLogList> GetGroupAuditLogsAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<PaginatedGroupAuditLogList> GetGroupAuditLogsAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Group Audit Logs
@@ -1866,12 +1866,12 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedGroupAuditLogList)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PaginatedGroupAuditLogList>> GetGroupAuditLogsWithHttpInfoAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<PaginatedGroupAuditLogList>> GetGroupAuditLogsWithHttpInfoAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Group Bans
         /// </summary>
@@ -6424,11 +6424,11 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <returns>PaginatedGroupAuditLogList</returns>
-        public PaginatedGroupAuditLogList GetGroupAuditLogs(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default)
+        public PaginatedGroupAuditLogList GetGroupAuditLogs(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default)
         {
             VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList> localVarResponse = GetGroupAuditLogsWithHttpInfo(groupId, n, offset, startDate, endDate, actorIds, eventTypes, targetIds);
             if (this.ExceptionFactory != null)
@@ -6451,11 +6451,11 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <returns>ApiResponse of PaginatedGroupAuditLogList</returns>
-        public VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList> GetGroupAuditLogsWithHttpInfo(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default)
+        public VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList> GetGroupAuditLogsWithHttpInfo(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default)
         {
             // verify the required parameter 'groupId' is set
             if (groupId == null)
@@ -6496,15 +6496,15 @@ namespace VRChat.API.Api
             }
             if (actorIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "actorIds", actorIds));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "actorIds", actorIds));
             }
             if (eventTypes != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "eventTypes", eventTypes));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "eventTypes", eventTypes));
             }
             if (targetIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "targetIds", targetIds));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "targetIds", targetIds));
             }
 
             // authentication (authCookie) required
@@ -6536,12 +6536,12 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedGroupAuditLogList</returns>
-        public async System.Threading.Tasks.Task<PaginatedGroupAuditLogList> GetGroupAuditLogsAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<PaginatedGroupAuditLogList> GetGroupAuditLogsAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default, System.Threading.CancellationToken cancellationToken = default)
         {
             VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList> localVarResponse = await GetGroupAuditLogsWithHttpInfoAsync(groupId, n, offset, startDate, endDate, actorIds, eventTypes, targetIds, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
@@ -6564,12 +6564,12 @@ namespace VRChat.API.Api
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="startDate">The start date of the search range. (optional)</param>
         /// <param name="endDate">The end date of the search range. (optional)</param>
-        /// <param name="actorIds">The comma-separated actor ids to search for. (optional)</param>
-        /// <param name="eventTypes">The comma-separated event types to search for. (optional)</param>
-        /// <param name="targetIds">The comma-separated target ids to search for. (optional)</param>
+        /// <param name="actorIds">Filter by the users who performed the action. (optional)</param>
+        /// <param name="eventTypes">Filter by event type. (optional)</param>
+        /// <param name="targetIds">Filter by the IDs the actions were taken on. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedGroupAuditLogList)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList>> GetGroupAuditLogsWithHttpInfoAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, string? actorIds = default, string? eventTypes = default, string? targetIds = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<PaginatedGroupAuditLogList>> GetGroupAuditLogsWithHttpInfoAsync(string groupId, int? n = default, int? offset = default, DateTime? startDate = default, DateTime? endDate = default, List<string>? actorIds = default, List<string>? eventTypes = default, List<string>? targetIds = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'groupId' is set
             if (groupId == null)
@@ -6612,15 +6612,15 @@ namespace VRChat.API.Api
             }
             if (actorIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "actorIds", actorIds));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "actorIds", actorIds));
             }
             if (eventTypes != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "eventTypes", eventTypes));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "eventTypes", eventTypes));
             }
             if (targetIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "targetIds", targetIds));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "targetIds", targetIds));
             }
 
             // authentication (authCookie) required

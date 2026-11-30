@@ -185,25 +185,27 @@ namespace VRChat.API.Api
         /// Show Information Notices
         /// </summary>
         /// <remarks>
-        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <returns>List&lt;InfoPush&gt;</returns>
-        List<InfoPush> GetInfoPush(string? require = default, string? include = default);
+        List<InfoPush> GetInfoPush(List<string> require, List<string> include, bool? discover = default);
 
         /// <summary>
         /// Show Information Notices
         /// </summary>
         /// <remarks>
-        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <returns>ApiResponse of List&lt;InfoPush&gt;</returns>
-        ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(string? require = default, string? include = default);
+        ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(List<string> require, List<string> include, bool? discover = default);
         /// <summary>
         /// Get Content Shelf Results
         /// </summary>
@@ -483,27 +485,29 @@ namespace VRChat.API.Api
         /// Show Information Notices
         /// </summary>
         /// <remarks>
-        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;InfoPush&gt;</returns>
-        System.Threading.Tasks.Task<List<InfoPush>> GetInfoPushAsync(string? require = default, string? include = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<InfoPush>> GetInfoPushAsync(List<string> require, List<string> include, bool? discover = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Show Information Notices
         /// </summary>
         /// <remarks>
-        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;InfoPush&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<InfoPush>>> GetInfoPushWithHttpInfoAsync(string? require = default, string? include = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<InfoPush>>> GetInfoPushWithHttpInfoAsync(List<string> require, List<string> include, bool? discover = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Content Shelf Results
         /// </summary>
@@ -1850,15 +1854,16 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <returns>List&lt;InfoPush&gt;</returns>
-        public List<InfoPush> GetInfoPush(string? require = default, string? include = default)
+        public List<InfoPush> GetInfoPush(List<string> require, List<string> include, bool? discover = default)
         {
-            VRChat.API.Client.ApiResponse<List<InfoPush>> localVarResponse = GetInfoPushWithHttpInfo(require, include);
+            VRChat.API.Client.ApiResponse<List<InfoPush>> localVarResponse = GetInfoPushWithHttpInfo(require, include, discover);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetInfoPush", localVarResponse);
@@ -1871,14 +1876,23 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <returns>ApiResponse of List&lt;InfoPush&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(string? require = default, string? include = default)
+        public VRChat.API.Client.ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(List<string> require, List<string> include, bool? discover = default)
         {
+            // verify the required parameter 'require' is set
+            if (require == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'require' when calling MiscellaneousApi->GetInfoPush");
+
+            // verify the required parameter 'include' is set
+            if (include == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'include' when calling MiscellaneousApi->GetInfoPush");
+
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
@@ -1895,13 +1909,11 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (require != null)
+            localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "require", require));
+            localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "include", include));
+            if (discover != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "require", require));
-            }
-            if (include != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "include", include));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "discover", discover));
             }
 
             // authentication (authCookie) required
@@ -1925,16 +1937,17 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;InfoPush&gt;</returns>
-        public async System.Threading.Tasks.Task<List<InfoPush>> GetInfoPushAsync(string? require = default, string? include = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<InfoPush>> GetInfoPushAsync(List<string> require, List<string> include, bool? discover = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<InfoPush>> localVarResponse = await GetInfoPushWithHttpInfoAsync(require, include, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<List<InfoPush>> localVarResponse = await GetInfoPushWithHttpInfoAsync(require, include, discover, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetInfoPush", localVarResponse);
@@ -1947,15 +1960,24 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+        /// Show Information Notices IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="require">Tags to include (comma-separated). All of the tags needs to be present. (optional)</param>
-        /// <param name="include">Tags to include (comma-separated). Any of the tags needs to be present. (optional)</param>
+        /// <param name="require">Filter by tags. An entry needs all of them.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
+        /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;InfoPush&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<InfoPush>>> GetInfoPushWithHttpInfoAsync(string? require = default, string? include = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<InfoPush>>> GetInfoPushWithHttpInfoAsync(List<string> require, List<string> include, bool? discover = default, System.Threading.CancellationToken cancellationToken = default)
         {
+            // verify the required parameter 'require' is set
+            if (require == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'require' when calling MiscellaneousApi->GetInfoPush");
+
+            // verify the required parameter 'include' is set
+            if (include == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'include' when calling MiscellaneousApi->GetInfoPush");
+
 
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
 
@@ -1974,13 +1996,11 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (require != null)
+            localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "require", require));
+            localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "include", include));
+            if (discover != null)
             {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "require", require));
-            }
-            if (include != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "include", include));
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "discover", discover));
             }
 
             // authentication (authCookie) required
