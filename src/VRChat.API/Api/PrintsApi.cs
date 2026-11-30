@@ -94,8 +94,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>List&lt;Print&gt;</returns>
-        List<Print> GetUserPrints(string userId);
+        List<Print> GetUserPrints(string userId, int? n = default, int? offset = default);
 
         /// <summary>
         /// Get Own Prints
@@ -105,8 +107,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>ApiResponse of List&lt;Print&gt;</returns>
-        ApiResponse<List<Print>> GetUserPrintsWithHttpInfo(string userId);
+        ApiResponse<List<Print>> GetUserPrintsWithHttpInfo(string userId, int? n = default, int? offset = default);
         /// <summary>
         /// Upload Print
         /// </summary>
@@ -226,9 +230,11 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Print&gt;</returns>
-        System.Threading.Tasks.Task<List<Print>> GetUserPrintsAsync(string userId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<Print>> GetUserPrintsAsync(string userId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Own Prints
@@ -238,9 +244,11 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Print&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Print>>> GetUserPrintsWithHttpInfoAsync(string userId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<Print>>> GetUserPrintsWithHttpInfoAsync(string userId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Upload Print
         /// </summary>
@@ -948,10 +956,12 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>List&lt;Print&gt;</returns>
-        public List<Print> GetUserPrints(string userId)
+        public List<Print> GetUserPrints(string userId, int? n = default, int? offset = default)
         {
-            VRChat.API.Client.ApiResponse<List<Print>> localVarResponse = GetUserPrintsWithHttpInfo(userId);
+            VRChat.API.Client.ApiResponse<List<Print>> localVarResponse = GetUserPrintsWithHttpInfo(userId, n, offset);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetUserPrints", localVarResponse);
@@ -968,8 +978,10 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>ApiResponse of List&lt;Print&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<Print>> GetUserPrintsWithHttpInfo(string userId)
+        public VRChat.API.Client.ApiResponse<List<Print>> GetUserPrintsWithHttpInfo(string userId, int? n = default, int? offset = default)
         {
             // verify the required parameter 'userId' is set
             if (userId == null)
@@ -992,6 +1004,14 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("userId", VRChat.API.Client.ClientUtils.ParameterToString(userId)); // path parameter
+            if (n != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "n", n));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support
@@ -1018,11 +1038,13 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Print&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Print>> GetUserPrintsAsync(string userId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<Print>> GetUserPrintsAsync(string userId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<Print>> localVarResponse = await GetUserPrintsWithHttpInfoAsync(userId, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<List<Print>> localVarResponse = await GetUserPrintsWithHttpInfoAsync(userId, n, offset, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetUserPrints", localVarResponse);
@@ -1039,9 +1061,11 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">Must be a valid user ID.</param>
+        /// <param name="n">The number of prints to return. (optional)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Print&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Print>>> GetUserPrintsWithHttpInfoAsync(string userId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Print>>> GetUserPrintsWithHttpInfoAsync(string userId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'userId' is set
             if (userId == null)
@@ -1066,6 +1090,14 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("userId", VRChat.API.Client.ClientUtils.ParameterToString(userId)); // path parameter
+            if (n != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "n", n));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support
