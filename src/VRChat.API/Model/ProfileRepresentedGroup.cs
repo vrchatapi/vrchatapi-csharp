@@ -32,12 +32,16 @@ namespace VRChat.API.Model
         /// <param name="iconUrl">iconUrl.</param>
         /// <param name="id">id.</param>
         /// <param name="name">name.</param>
-        public ProfileRepresentedGroup(string bannerUrl = default, string iconUrl = default, string id = default, string name = default)
+        /// <param name="nameplateAnchor">nameplateAnchor.</param>
+        /// <param name="nameplateUrl">An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance..</param>
+        public ProfileRepresentedGroup(string bannerUrl = default, string iconUrl = default, string id = default, string name = default, string nameplateAnchor = default, Object nameplateUrl = default)
         {
             this.BannerUrl = bannerUrl;
             this.IconUrl = iconUrl;
             this.Id = id;
             this.Name = name;
+            this.NameplateAnchor = nameplateAnchor;
+            this.NameplateUrl = nameplateUrl;
         }
 
         /// <summary>
@@ -65,6 +69,19 @@ namespace VRChat.API.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or Sets NameplateAnchor
+        /// </summary>
+        [DataMember(Name = "nameplateAnchor", EmitDefaultValue = false)]
+        public string NameplateAnchor { get; set; }
+
+        /// <summary>
+        /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.
+        /// </summary>
+        /// <value>An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.</value>
+        [DataMember(Name = "nameplateUrl", EmitDefaultValue = true)]
+        public Object NameplateUrl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -76,6 +93,8 @@ namespace VRChat.API.Model
             sb.Append("  IconUrl: ").Append(IconUrl).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  NameplateAnchor: ").Append(NameplateAnchor).Append("\n");
+            sb.Append("  NameplateUrl: ").Append(NameplateUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +149,16 @@ namespace VRChat.API.Model
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
+                ) && 
+                (
+                    this.NameplateAnchor == input.NameplateAnchor ||
+                    (this.NameplateAnchor != null &&
+                    this.NameplateAnchor.Equals(input.NameplateAnchor))
+                ) && 
+                (
+                    this.NameplateUrl == input.NameplateUrl ||
+                    (this.NameplateUrl != null &&
+                    this.NameplateUrl.Equals(input.NameplateUrl))
                 );
         }
 
@@ -157,6 +186,14 @@ namespace VRChat.API.Model
                 if (this.Name != null)
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
+                }
+                if (this.NameplateAnchor != null)
+                {
+                    hashCode = (hashCode * 59) + this.NameplateAnchor.GetHashCode();
+                }
+                if (this.NameplateUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.NameplateUrl.GetHashCode();
                 }
                 return hashCode;
             }

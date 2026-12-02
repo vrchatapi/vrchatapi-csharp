@@ -47,6 +47,7 @@ namespace VRChat.API.Model
         /// <param name="memberCount">memberCount.</param>
         /// <param name="membershipStatus">membershipStatus.</param>
         /// <param name="name">name.</param>
+        /// <param name="nameplateAnchor">nameplateAnchor.</param>
         /// <param name="nameplateId">An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance..</param>
         /// <param name="nameplateUrl">An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance..</param>
         /// <param name="onlineMemberCount">onlineMemberCount.</param>
@@ -54,7 +55,7 @@ namespace VRChat.API.Model
         /// <param name="rules">rules.</param>
         /// <param name="shortCode">shortCode.</param>
         /// <param name="tags">tags.</param>
-        public LimitedGroup(string bannerId = default, string bannerUrl = default, DateTime createdAt = default, string description = default, string discriminator = default, List<GroupGallery> galleries = default, string iconId = default, string iconUrl = default, string id = default, bool isSearchable = default, int memberCount = default, GroupMemberStatus? membershipStatus = default, string name = default, Object nameplateId = default, Object nameplateUrl = default, int onlineMemberCount = default, string ownerId = default, string rules = default, string shortCode = default, List<string> tags = default)
+        public LimitedGroup(string bannerId = default, string bannerUrl = default, DateTime createdAt = default, string description = default, string discriminator = default, List<GroupGallery> galleries = default, string iconId = default, string iconUrl = default, string id = default, bool isSearchable = default, int memberCount = default, GroupMemberStatus? membershipStatus = default, string name = default, string nameplateAnchor = default, Object nameplateId = default, Object nameplateUrl = default, int onlineMemberCount = default, string ownerId = default, string rules = default, string shortCode = default, List<string> tags = default)
         {
             this.BannerId = bannerId;
             this.BannerUrl = bannerUrl;
@@ -69,6 +70,7 @@ namespace VRChat.API.Model
             this.MemberCount = memberCount;
             this.MembershipStatus = membershipStatus;
             this.Name = name;
+            this.NameplateAnchor = nameplateAnchor;
             this.NameplateId = nameplateId;
             this.NameplateUrl = nameplateUrl;
             this.OnlineMemberCount = onlineMemberCount;
@@ -151,6 +153,12 @@ namespace VRChat.API.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or Sets NameplateAnchor
+        /// </summary>
+        [DataMember(Name = "nameplateAnchor", EmitDefaultValue = false)]
+        public string NameplateAnchor { get; set; }
+
+        /// <summary>
         /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.
         /// </summary>
         /// <value>An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.</value>
@@ -216,6 +224,7 @@ namespace VRChat.API.Model
             sb.Append("  MemberCount: ").Append(MemberCount).Append("\n");
             sb.Append("  MembershipStatus: ").Append(MembershipStatus).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  NameplateAnchor: ").Append(NameplateAnchor).Append("\n");
             sb.Append("  NameplateId: ").Append(NameplateId).Append("\n");
             sb.Append("  NameplateUrl: ").Append(NameplateUrl).Append("\n");
             sb.Append("  OnlineMemberCount: ").Append(OnlineMemberCount).Append("\n");
@@ -321,6 +330,11 @@ namespace VRChat.API.Model
                     this.Name.Equals(input.Name))
                 ) && 
                 (
+                    this.NameplateAnchor == input.NameplateAnchor ||
+                    (this.NameplateAnchor != null &&
+                    this.NameplateAnchor.Equals(input.NameplateAnchor))
+                ) && 
+                (
                     this.NameplateId == input.NameplateId ||
                     (this.NameplateId != null &&
                     this.NameplateId.Equals(input.NameplateId))
@@ -405,6 +419,10 @@ namespace VRChat.API.Model
                 if (this.Name != null)
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
+                }
+                if (this.NameplateAnchor != null)
+                {
+                    hashCode = (hashCode * 59) + this.NameplateAnchor.GetHashCode();
                 }
                 if (this.NameplateId != null)
                 {

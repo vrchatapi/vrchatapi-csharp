@@ -72,6 +72,7 @@ namespace VRChat.API.Model
         /// <param name="friendOccupants">friendOccupants (required).</param>
         /// <param name="full">full (required) (default to false).</param>
         /// <param name="groupAccessType">groupAccessType.</param>
+        /// <param name="hasCapacityForYou">hasCapacityForYou.</param>
         /// <param name="id">InstanceID can be \&quot;offline\&quot; on User profiles if you are not friends with that user and \&quot;private\&quot; if you are friends and user is in private instance. (required).</param>
         /// <param name="instanceId">InstanceID can be \&quot;offline\&quot; on User profiles if you are not friends with that user and \&quot;private\&quot; if you are friends and user is in private instance. (required).</param>
         /// <param name="languageRatio">languageRatio (required).</param>
@@ -99,7 +100,7 @@ namespace VRChat.API.Model
         /// <param name="vibeIds">vibeIds (required).</param>
         /// <param name="world">world (required).</param>
         /// <param name="worldId">WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user. (required).</param>
-        public LimitedInstance(string accessType = default, bool active = true, string calendarEntryId = default, int capacity = default, string categoryId = default, List<string> creationLanguages = default, string description = default, List<string> disabledPropAbilities = default, string displayName = default, string displayVibeId = default, string dominantLanguage = default, List<Object> friendIcons = default, List<Object> friendOccupants = default, bool full = false, GroupAccessType? groupAccessType = default, string id = default, string instanceId = default, Dictionary<string, Object> languageRatio = default, List<string> languages = default, List<string> languagesIso639 = default, string location = default, string minimumAvatarPerformance = default, int nUsers = default, string ownerIconUrl = default, string ownerId = default, string ownerName = default, bool permanent = false, Region photonRegion = default, InstancePlatforms platforms = default, bool queueEnabled = default, int queueSize = default, int recommendedCapacity = default, InstanceRegion region = default, bool roleRestricted = default, string shortName = default, List<string> tags = default, InstanceType type = default, int userCount = default, List<string> userIcons = default, List<string> vibeIds = default, World world = default, string worldId = default)
+        public LimitedInstance(string accessType = default, bool active = true, string calendarEntryId = default, int capacity = default, string categoryId = default, List<string> creationLanguages = default, string description = default, List<string> disabledPropAbilities = default, string displayName = default, string displayVibeId = default, string dominantLanguage = default, List<Object> friendIcons = default, List<Object> friendOccupants = default, bool full = false, GroupAccessType? groupAccessType = default, bool hasCapacityForYou = default, string id = default, string instanceId = default, Dictionary<string, Object> languageRatio = default, List<string> languages = default, List<string> languagesIso639 = default, string location = default, string minimumAvatarPerformance = default, int nUsers = default, string ownerIconUrl = default, string ownerId = default, string ownerName = default, bool permanent = false, Region photonRegion = default, InstancePlatforms platforms = default, bool queueEnabled = default, int queueSize = default, int recommendedCapacity = default, InstanceRegion region = default, bool roleRestricted = default, string shortName = default, List<string> tags = default, InstanceType type = default, int userCount = default, List<string> userIcons = default, List<string> vibeIds = default, World world = default, string worldId = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AccessType = accessType;
@@ -169,6 +170,7 @@ namespace VRChat.API.Model
             this.WorldId = worldId;
             this.DisplayName = displayName;
             this.GroupAccessType = groupAccessType;
+            this.HasCapacityForYou = hasCapacityForYou;
             this.RoleRestricted = roleRestricted;
         }
 
@@ -258,6 +260,12 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "full", IsRequired = true, EmitDefaultValue = true)]
         public bool Full { get; set; }
+
+        /// <summary>
+        /// Gets or Sets HasCapacityForYou
+        /// </summary>
+        [DataMember(Name = "hasCapacityForYou", EmitDefaultValue = true)]
+        public bool HasCapacityForYou { get; set; }
 
         /// <summary>
         /// InstanceID can be \&quot;offline\&quot; on User profiles if you are not friends with that user and \&quot;private\&quot; if you are friends and user is in private instance.
@@ -435,6 +443,7 @@ namespace VRChat.API.Model
             sb.Append("  FriendOccupants: ").Append(FriendOccupants).Append("\n");
             sb.Append("  Full: ").Append(Full).Append("\n");
             sb.Append("  GroupAccessType: ").Append(GroupAccessType).Append("\n");
+            sb.Append("  HasCapacityForYou: ").Append(HasCapacityForYou).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  InstanceId: ").Append(InstanceId).Append("\n");
             sb.Append("  LanguageRatio: ").Append(LanguageRatio).Append("\n");
@@ -571,6 +580,10 @@ namespace VRChat.API.Model
                 (
                     this.GroupAccessType == input.GroupAccessType ||
                     this.GroupAccessType.Equals(input.GroupAccessType)
+                ) && 
+                (
+                    this.HasCapacityForYou == input.HasCapacityForYou ||
+                    this.HasCapacityForYou.Equals(input.HasCapacityForYou)
                 ) && 
                 (
                     this.Id == input.Id ||
@@ -762,6 +775,7 @@ namespace VRChat.API.Model
                 }
                 hashCode = (hashCode * 59) + this.Full.GetHashCode();
                 hashCode = (hashCode * 59) + this.GroupAccessType.GetHashCode();
+                hashCode = (hashCode * 59) + this.HasCapacityForYou.GetHashCode();
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
