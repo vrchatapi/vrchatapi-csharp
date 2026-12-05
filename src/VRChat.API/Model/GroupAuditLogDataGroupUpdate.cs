@@ -36,11 +36,13 @@ namespace VRChat.API.Model
         /// <param name="languages">languages.</param>
         /// <param name="links">links.</param>
         /// <param name="name">name.</param>
+        /// <param name="nameplateAnchor">nameplateAnchor.</param>
         /// <param name="nameplateId">nameplateId.</param>
+        /// <param name="nameplateVersion">nameplateVersion.</param>
         /// <param name="rules">rules.</param>
         /// <param name="shortCode">shortCode.</param>
         /// <param name="tags">tags.</param>
-        public GroupAuditLogDataGroupUpdate(GroupAuditLogBooleanChange allowGroupJoinPrompt = default, GroupAuditLogFileIDChange bannerId = default, GroupAuditLogStringChange description = default, GroupAuditLogFileIDChange iconId = default, GroupAuditLogJoinStateChange joinState = default, GroupAuditLogStringListChange languages = default, GroupAuditLogStringListChange links = default, GroupAuditLogStringChange name = default, GroupAuditLogFileIDChange nameplateId = default, GroupAuditLogStringChange rules = default, GroupAuditLogStringChange shortCode = default, GroupAuditLogStringListChange tags = default)
+        public GroupAuditLogDataGroupUpdate(GroupAuditLogBooleanChange allowGroupJoinPrompt = default, GroupAuditLogFileIDChange bannerId = default, GroupAuditLogStringChange description = default, GroupAuditLogFileIDChange iconId = default, GroupAuditLogJoinStateChange joinState = default, GroupAuditLogStringListChange languages = default, GroupAuditLogStringListChange links = default, GroupAuditLogStringChange name = default, GroupAuditLogNameplateAnchorChange nameplateAnchor = default, GroupAuditLogNullableFileIDChange nameplateId = default, GroupAuditLogNullableIntegerChange nameplateVersion = default, GroupAuditLogStringChange rules = default, GroupAuditLogStringChange shortCode = default, GroupAuditLogStringListChange tags = default)
         {
             this.AllowGroupJoinPrompt = allowGroupJoinPrompt;
             this.BannerId = bannerId;
@@ -50,7 +52,9 @@ namespace VRChat.API.Model
             this.Languages = languages;
             this.Links = links;
             this.Name = name;
+            this.NameplateAnchor = nameplateAnchor;
             this.NameplateId = nameplateId;
+            this.NameplateVersion = nameplateVersion;
             this.Rules = rules;
             this.ShortCode = shortCode;
             this.Tags = tags;
@@ -105,10 +109,22 @@ namespace VRChat.API.Model
         public GroupAuditLogStringChange Name { get; set; }
 
         /// <summary>
+        /// Gets or Sets NameplateAnchor
+        /// </summary>
+        [DataMember(Name = "nameplateAnchor", EmitDefaultValue = false)]
+        public GroupAuditLogNameplateAnchorChange NameplateAnchor { get; set; }
+
+        /// <summary>
         /// Gets or Sets NameplateId
         /// </summary>
         [DataMember(Name = "nameplateId", EmitDefaultValue = false)]
-        public GroupAuditLogFileIDChange NameplateId { get; set; }
+        public GroupAuditLogNullableFileIDChange NameplateId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets NameplateVersion
+        /// </summary>
+        [DataMember(Name = "nameplateVersion", EmitDefaultValue = false)]
+        public GroupAuditLogNullableIntegerChange NameplateVersion { get; set; }
 
         /// <summary>
         /// Gets or Sets Rules
@@ -144,7 +160,9 @@ namespace VRChat.API.Model
             sb.Append("  Languages: ").Append(Languages).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  NameplateAnchor: ").Append(NameplateAnchor).Append("\n");
             sb.Append("  NameplateId: ").Append(NameplateId).Append("\n");
+            sb.Append("  NameplateVersion: ").Append(NameplateVersion).Append("\n");
             sb.Append("  Rules: ").Append(Rules).Append("\n");
             sb.Append("  ShortCode: ").Append(ShortCode).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
@@ -224,9 +242,19 @@ namespace VRChat.API.Model
                     this.Name.Equals(input.Name))
                 ) && 
                 (
+                    this.NameplateAnchor == input.NameplateAnchor ||
+                    (this.NameplateAnchor != null &&
+                    this.NameplateAnchor.Equals(input.NameplateAnchor))
+                ) && 
+                (
                     this.NameplateId == input.NameplateId ||
                     (this.NameplateId != null &&
                     this.NameplateId.Equals(input.NameplateId))
+                ) && 
+                (
+                    this.NameplateVersion == input.NameplateVersion ||
+                    (this.NameplateVersion != null &&
+                    this.NameplateVersion.Equals(input.NameplateVersion))
                 ) && 
                 (
                     this.Rules == input.Rules ||
@@ -286,9 +314,17 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
                 }
+                if (this.NameplateAnchor != null)
+                {
+                    hashCode = (hashCode * 59) + this.NameplateAnchor.GetHashCode();
+                }
                 if (this.NameplateId != null)
                 {
                     hashCode = (hashCode * 59) + this.NameplateId.GetHashCode();
+                }
+                if (this.NameplateVersion != null)
+                {
+                    hashCode = (hashCode * 59) + this.NameplateVersion.GetHashCode();
                 }
                 if (this.Rules != null)
                 {

@@ -29,7 +29,7 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="UpdateInstanceRequest" /> class.
         /// </summary>
         /// <param name="calendarEntryId">Calendar event to link to the instance. Send null to remove the current link..</param>
-        /// <param name="displayName">displayName.</param>
+        /// <param name="displayName">The name shown for the instance. &#x60;null&#x60; is refused; an empty string sets it to &#x60;\&quot;\&quot;&#x60;..</param>
         public UpdateInstanceRequest(string calendarEntryId = default, string displayName = default)
         {
             this.CalendarEntryId = calendarEntryId;
@@ -44,8 +44,9 @@ namespace VRChat.API.Model
         public string CalendarEntryId { get; set; }
 
         /// <summary>
-        /// Gets or Sets DisplayName
+        /// The name shown for the instance. &#x60;null&#x60; is refused; an empty string sets it to &#x60;\&quot;\&quot;&#x60;.
         /// </summary>
+        /// <value>The name shown for the instance. &#x60;null&#x60; is refused; an empty string sets it to &#x60;\&quot;\&quot;&#x60;.</value>
         [DataMember(Name = "displayName", EmitDefaultValue = false)]
         public string DisplayName { get; set; }
 

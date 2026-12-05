@@ -25,12 +25,6 @@ namespace VRChat.API.Model
     [DataContract(Name = "NotificationV2Unknown")]
     public partial class NotificationV2Unknown : IEquatable<NotificationV2Unknown>, IValidatableObject
     {
-
-        /// <summary>
-        /// Gets or Sets Type
-        /// </summary>
-        [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
-        public NotificationV2Type Type { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="NotificationV2Unknown" /> class.
         /// </summary>
@@ -68,8 +62,8 @@ namespace VRChat.API.Model
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="varVersion">varVersion (required) (default to 2).</param>
         /// <param name="data">data (required).</param>
-        /// <param name="type">type (required).</param>
-        public NotificationV2Unknown(bool canDelete = default, string category = default, DateTime createdAt = default, NotificationV2DetailsBoop details = default, string displayCategory = default, Object displayData = default, DateTime expiresAt = default, int? expiryAfterSeen = default, string id = default, bool ignoreDND = default, string imageUrl = default, bool isSystem = default, string link = default, string linkText = default, string linkTextKey = default, string message = default, string messageKey = default, string receiverUserId = default, string relatedNotificationsId = default, bool requireSeen = default, List<NotificationV2Response> responses = default, bool seen = default, string senderUserId = default, string senderUsername = default, string title = default, string titleKey = default, DateTime updatedAt = default, int varVersion = 2, NotificationV2Data data = default, NotificationV2Type type = default)
+        /// <param name="type">type (required) (default to &quot;group.announcement&quot;).</param>
+        public NotificationV2Unknown(bool canDelete = default, string category = default, DateTime createdAt = default, NotificationV2DetailsBoop details = default, string displayCategory = default, Object displayData = default, DateTime expiresAt = default, int? expiryAfterSeen = default, string id = default, bool ignoreDND = default, string imageUrl = default, bool isSystem = default, string link = default, string linkText = default, string linkTextKey = default, string message = default, string messageKey = default, string receiverUserId = default, string relatedNotificationsId = default, bool requireSeen = default, List<NotificationV2Response> responses = default, bool seen = default, string senderUserId = default, string senderUsername = default, string title = default, string titleKey = default, DateTime updatedAt = default, int varVersion = 2, NotificationV2Data data = default, string type = @"group.announcement")
         {
             this.CanDelete = canDelete;
             // Allow null values for required properties to handle unexpected API responses gracefully
@@ -114,6 +108,7 @@ namespace VRChat.API.Model
             this.VarVersion = varVersion;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Data = data;
+            // Allow null values for required properties to handle unexpected API responses gracefully
             this.Type = type;
             this.Details = details;
             this.DisplayData = displayData;
@@ -296,6 +291,12 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
         public NotificationV2Data Data { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Type
+        /// </summary>
+        [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
+        public string Type { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -509,7 +510,8 @@ namespace VRChat.API.Model
                 ) && 
                 (
                     this.Type == input.Type ||
-                    this.Type.Equals(input.Type)
+                    (this.Type != null &&
+                    this.Type.Equals(input.Type))
                 );
         }
 
@@ -611,7 +613,10 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.Data.GetHashCode();
                 }
-                hashCode = (hashCode * 59) + this.Type.GetHashCode();
+                if (this.Type != null)
+                {
+                    hashCode = (hashCode * 59) + this.Type.GetHashCode();
+                }
                 return hashCode;
             }
         }

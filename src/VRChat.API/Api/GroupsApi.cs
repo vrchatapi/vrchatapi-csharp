@@ -430,6 +430,27 @@ namespace VRChat.API.Api
         /// <returns>ApiResponse of Success</returns>
         ApiResponse<Success> DeleteGroupInviteWithHttpInfo(string groupId, string userId);
         /// <summary>
+        /// Delete Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>GroupNameplate</returns>
+        GroupNameplate DeleteGroupNameplateImage(string groupId);
+
+        /// <summary>
+        /// Delete Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        ApiResponse<GroupNameplate> DeleteGroupNameplateImageWithHttpInfo(string groupId);
+        /// <summary>
         /// Delete a Group post
         /// </summary>
         /// <remarks>
@@ -731,6 +752,27 @@ namespace VRChat.API.Api
         /// <param name="roleId">Only returns members with a specific groupRoleId (optional)</param>
         /// <returns>ApiResponse of List&lt;GroupMember&gt;</returns>
         ApiResponse<List<GroupMember>> GetGroupMembersWithHttpInfo(string groupId, int? n = default, int? offset = default, GroupSearchSort? sort = default, string? roleId = default);
+        /// <summary>
+        /// Get Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Returns the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>GroupNameplate</returns>
+        GroupNameplate GetGroupNameplateImage(string groupId);
+
+        /// <summary>
+        /// Get Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Returns the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        ApiResponse<GroupNameplate> GetGroupNameplateImageWithHttpInfo(string groupId);
         /// <summary>
         /// List Group Permissions
         /// </summary>
@@ -1257,6 +1299,31 @@ namespace VRChat.API.Api
         /// <param name="updateGroupRoleRequest"> (optional)</param>
         /// <returns>ApiResponse of List&lt;GroupRole&gt;</returns>
         ApiResponse<List<GroupRole>> UpdateGroupRoleWithHttpInfo(string groupId, string groupRoleId, UpdateGroupRoleRequest? updateGroupRoleRequest = default);
+        /// <summary>
+        /// Upload Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Sets the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <returns>GroupNameplate</returns>
+        GroupNameplate UploadGroupNameplateImage(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default);
+
+        /// <summary>
+        /// Upload Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Sets the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        ApiResponse<GroupNameplate> UploadGroupNameplateImageWithHttpInfo(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default);
         #endregion Synchronous Operations
     }
 
@@ -1713,6 +1780,29 @@ namespace VRChat.API.Api
         /// <returns>Task of ApiResponse (Success)</returns>
         System.Threading.Tasks.Task<ApiResponse<Success>> DeleteGroupInviteWithHttpInfoAsync(string groupId, string userId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Delete Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        System.Threading.Tasks.Task<GroupNameplate> DeleteGroupNameplateImageAsync(string groupId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GroupNameplate>> DeleteGroupNameplateImageWithHttpInfoAsync(string groupId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Delete a Group post
         /// </summary>
         /// <remarks>
@@ -2038,6 +2128,29 @@ namespace VRChat.API.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;GroupMember&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<GroupMember>>> GetGroupMembersWithHttpInfoAsync(string groupId, int? n = default, int? offset = default, GroupSearchSort? sort = default, string? roleId = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Returns the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        System.Threading.Tasks.Task<GroupNameplate> GetGroupNameplateImageAsync(string groupId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Returns the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GroupNameplate>> GetGroupNameplateImageWithHttpInfoAsync(string groupId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Group Permissions
         /// </summary>
@@ -2608,6 +2721,33 @@ namespace VRChat.API.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;GroupRole&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<GroupRole>>> UpdateGroupRoleWithHttpInfoAsync(string groupId, string groupRoleId, UpdateGroupRoleRequest? updateGroupRoleRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Upload Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Sets the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        System.Threading.Tasks.Task<GroupNameplate> UploadGroupNameplateImageAsync(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Upload Group Nameplate Image
+        /// </summary>
+        /// <remarks>
+        /// Sets the group&#39;s nameplate image and its anchor.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GroupNameplate>> UploadGroupNameplateImageWithHttpInfoAsync(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -5644,6 +5784,150 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
+        /// Delete Group Nameplate Image Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>GroupNameplate</returns>
+        public GroupNameplate DeleteGroupNameplateImage(string groupId)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = DeleteGroupNameplateImageWithHttpInfo(groupId);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete Group Nameplate Image Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        public VRChat.API.Client.ApiResponse<GroupNameplate> DeleteGroupNameplateImageWithHttpInfo(string groupId)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->DeleteGroupNameplateImage");
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = this.Client.Delete<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Delete Group Nameplate Image Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        public async System.Threading.Tasks.Task<GroupNameplate> DeleteGroupNameplateImageAsync(string groupId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = await DeleteGroupNameplateImageWithHttpInfoAsync(groupId, cancellationToken).ConfigureAwait(false);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete Group Nameplate Image Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<GroupNameplate>> DeleteGroupNameplateImageWithHttpInfoAsync(string groupId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->DeleteGroupNameplateImage");
+
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = await this.AsynchronousClient.DeleteAsync<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
+            }
+        }
+
+        /// <summary>
         /// Delete a Group post Delete a Group post
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
@@ -7676,6 +7960,150 @@ namespace VRChat.API.Api
             {
                 // Return response with error information instead of throwing
                 return new VRChat.API.Client.ApiResponse<List<GroupMember>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<GroupMember>), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get Group Nameplate Image Returns the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>GroupNameplate</returns>
+        public GroupNameplate GetGroupNameplateImage(string groupId)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = GetGroupNameplateImageWithHttpInfo(groupId);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Group Nameplate Image Returns the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        public VRChat.API.Client.ApiResponse<GroupNameplate> GetGroupNameplateImageWithHttpInfo(string groupId)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->GetGroupNameplateImage");
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = this.Client.Get<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get Group Nameplate Image Returns the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        public async System.Threading.Tasks.Task<GroupNameplate> GetGroupNameplateImageAsync(string groupId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = await GetGroupNameplateImageWithHttpInfoAsync(groupId, cancellationToken).ConfigureAwait(false);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Group Nameplate Image Returns the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<GroupNameplate>> GetGroupNameplateImageWithHttpInfoAsync(string groupId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->GetGroupNameplateImage");
+
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = await this.AsynchronousClient.GetAsync<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
             }
         }
 
@@ -11228,6 +11656,178 @@ namespace VRChat.API.Api
             {
                 // Return response with error information instead of throwing
                 return new VRChat.API.Client.ApiResponse<List<GroupRole>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<GroupRole>), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Upload Group Nameplate Image Sets the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <returns>GroupNameplate</returns>
+        public GroupNameplate UploadGroupNameplateImage(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = UploadGroupNameplateImageWithHttpInfo(groupId, file, nameplateAnchor);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UploadGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Upload Group Nameplate Image Sets the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <returns>ApiResponse of GroupNameplate</returns>
+        public VRChat.API.Client.ApiResponse<GroupNameplate> UploadGroupNameplateImageWithHttpInfo(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->UploadGroupNameplateImage");
+
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'file' when calling GroupsApi->UploadGroupNameplateImage");
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+            localVarRequestOptions.FileParameters.Add("file", file);
+            if (nameplateAnchor != null)
+            {
+                localVarRequestOptions.FormParameters.Add("nameplateAnchor", VRChat.API.Client.ClientUtils.ParameterToString(nameplateAnchor)); // form parameter
+            }
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = this.Client.Post<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Upload Group Nameplate Image Sets the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupNameplate</returns>
+        public async System.Threading.Tasks.Task<GroupNameplate> UploadGroupNameplateImageAsync(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            VRChat.API.Client.ApiResponse<GroupNameplate> localVarResponse = await UploadGroupNameplateImageWithHttpInfoAsync(groupId, file, nameplateAnchor, cancellationToken).ConfigureAwait(false);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UploadGroupNameplateImage", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Upload Group Nameplate Image Sets the group&#39;s nameplate image and its anchor.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupId">Must be a valid group ID.</param>
+        /// <param name="file">The binary blob of the png file.</param>
+        /// <param name="nameplateAnchor"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupNameplate)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<GroupNameplate>> UploadGroupNameplateImageWithHttpInfoAsync(string groupId, FileParameter file, GroupNameplateAnchor? nameplateAnchor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'groupId' is set
+            if (groupId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'groupId' when calling GroupsApi->UploadGroupNameplateImage");
+
+            // verify the required parameter 'file' is set
+            if (file == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'file' when calling GroupsApi->UploadGroupNameplateImage");
+
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "multipart/form-data"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("groupId", VRChat.API.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+            localVarRequestOptions.FileParameters.Add("file", file);
+            if (nameplateAnchor != null)
+            {
+                localVarRequestOptions.FormParameters.Add("nameplateAnchor", VRChat.API.Client.ClientUtils.ParameterToString(nameplateAnchor)); // form parameter
+            }
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = await this.AsynchronousClient.PostAsync<GroupNameplate>("/groups/{groupId}/nameplate/image", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<GroupNameplate>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(GroupNameplate), ex.Message);
             }
         }
 

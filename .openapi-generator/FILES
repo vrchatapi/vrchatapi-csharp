@@ -272,6 +272,9 @@ src/VRChat.API/Model/GroupAuditLogGroupUserBan.cs
 src/VRChat.API/Model/GroupAuditLogGroupUserUnban.cs
 src/VRChat.API/Model/GroupAuditLogIntegerChange.cs
 src/VRChat.API/Model/GroupAuditLogJoinStateChange.cs
+src/VRChat.API/Model/GroupAuditLogNameplateAnchorChange.cs
+src/VRChat.API/Model/GroupAuditLogNullableFileIDChange.cs
+src/VRChat.API/Model/GroupAuditLogNullableIntegerChange.cs
 src/VRChat.API/Model/GroupAuditLogStringChange.cs
 src/VRChat.API/Model/GroupAuditLogStringListChange.cs
 src/VRChat.API/Model/GroupAuditLogUnknown.cs
@@ -290,6 +293,8 @@ src/VRChat.API/Model/GroupMemberLimitedUser.cs
 src/VRChat.API/Model/GroupMemberSearchResponse.cs
 src/VRChat.API/Model/GroupMemberStatus.cs
 src/VRChat.API/Model/GroupMyMember.cs
+src/VRChat.API/Model/GroupNameplate.cs
+src/VRChat.API/Model/GroupNameplateAnchor.cs
 src/VRChat.API/Model/GroupPermission.cs
 src/VRChat.API/Model/GroupPermissions.cs
 src/VRChat.API/Model/GroupPost.cs
@@ -454,7 +459,6 @@ src/VRChat.API/Model/NotificationV2DetailsBoop.cs
 src/VRChat.API/Model/NotificationV2GroupAnnouncement.cs
 src/VRChat.API/Model/NotificationV2GroupInvite.cs
 src/VRChat.API/Model/NotificationV2Response.cs
-src/VRChat.API/Model/NotificationV2Type.cs
 src/VRChat.API/Model/NotificationV2Unknown.cs
 src/VRChat.API/Model/NotificationVoteToKick.cs
 src/VRChat.API/Model/OAuthRedirectCode.cs
