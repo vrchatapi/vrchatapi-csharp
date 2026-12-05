@@ -55,6 +55,7 @@ namespace VRChat.API.Model
         /// <param name="instances">Will always be an empty list when unauthenticated..</param>
         /// <param name="isHypeTrainEligible">isHypeTrainEligible.</param>
         /// <param name="labsPublicationDate">labsPublicationDate (required).</param>
+        /// <param name="majorUpdatedAt">majorUpdatedAt (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="varNamespace">varNamespace.</param>
         /// <param name="occupants">Will always be &#x60;0&#x60; when unauthenticated. (default to 0).</param>
@@ -77,7 +78,7 @@ namespace VRChat.API.Model
         /// <param name="urlList">urlList.</param>
         /// <param name="varVersion">varVersion (required) (default to 0).</param>
         /// <param name="visits">visits (required) (default to 0).</param>
-        public World(string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
+        public World(string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AuthorId = authorId;
@@ -95,6 +96,7 @@ namespace VRChat.API.Model
             this.ImageUrl = imageUrl;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.LabsPublicationDate = labsPublicationDate;
+            this.MajorUpdatedAt = majorUpdatedAt;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Name = name;
             // Allow null values for required properties to handle unexpected API responses gracefully
@@ -229,6 +231,12 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "labsPublicationDate", IsRequired = true, EmitDefaultValue = true)]
         public string LabsPublicationDate { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MajorUpdatedAt
+        /// </summary>
+        [DataMember(Name = "major_updated_at", IsRequired = true, EmitDefaultValue = true)]
+        public DateTime MajorUpdatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
@@ -384,6 +392,7 @@ namespace VRChat.API.Model
             sb.Append("  Instances: ").Append(Instances).Append("\n");
             sb.Append("  IsHypeTrainEligible: ").Append(IsHypeTrainEligible).Append("\n");
             sb.Append("  LabsPublicationDate: ").Append(LabsPublicationDate).Append("\n");
+            sb.Append("  MajorUpdatedAt: ").Append(MajorUpdatedAt).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Namespace: ").Append(Namespace).Append("\n");
             sb.Append("  Occupants: ").Append(Occupants).Append("\n");
@@ -516,6 +525,10 @@ namespace VRChat.API.Model
                     this.LabsPublicationDate == input.LabsPublicationDate ||
                     (this.LabsPublicationDate != null &&
                     this.LabsPublicationDate.Equals(input.LabsPublicationDate))
+                ) && 
+                (
+                    this.MajorUpdatedAt == input.MajorUpdatedAt ||
+                    this.MajorUpdatedAt.Equals(input.MajorUpdatedAt)
                 ) && 
                 (
                     this.Name == input.Name ||
@@ -681,6 +694,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.LabsPublicationDate.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.MajorUpdatedAt.GetHashCode();
                 if (this.Name != null)
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();

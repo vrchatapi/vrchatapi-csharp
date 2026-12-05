@@ -55,6 +55,7 @@ namespace VRChat.API.Model
         /// <param name="listingDate">listingDate (required).</param>
         /// <param name="varLock">varLock.</param>
         /// <param name="lowestPrice">lowestPrice.</param>
+        /// <param name="majorUpdatedAt">majorUpdatedAt (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="pendingUpload">pendingUpload (default to false).</param>
         /// <param name="performance">performance (required).</param>
@@ -70,7 +71,7 @@ namespace VRChat.API.Model
         /// <param name="unityPackages">unityPackages (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="varVersion">varVersion (required) (default to 0).</param>
-        public Avatar(string acknowledgements = default, string activeAssetReviewId = default, string assetUrl = default, Dictionary<string, Object> assetUrlObject = default, Object attribution = default, string authorId = default, string authorName = default, DateTime createdAt = default, string description = default, bool featured = false, int highestPrice = default, string id = default, string imageUrl = default, string listingDate = default, bool varLock = default, int lowestPrice = default, string name = default, bool pendingUpload = false, AvatarPerformance performance = default, string productId = default, List<AvatarPublishedListing> publishedListings = default, ReleaseStatus releaseStatus = default, bool searchable = false, AvatarStyles styles = default, List<string> tags = default, string thumbnailImageUrl = default, string unityPackageUrl = default, AvatarUnityPackageURLObject unityPackageUrlObject = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, int varVersion = 0)
+        public Avatar(string acknowledgements = default, string activeAssetReviewId = default, string assetUrl = default, Dictionary<string, Object> assetUrlObject = default, Object attribution = default, string authorId = default, string authorName = default, DateTime createdAt = default, string description = default, bool featured = false, int highestPrice = default, string id = default, string imageUrl = default, string listingDate = default, bool varLock = default, int lowestPrice = default, DateTime majorUpdatedAt = default, string name = default, bool pendingUpload = false, AvatarPerformance performance = default, string productId = default, List<AvatarPublishedListing> publishedListings = default, ReleaseStatus releaseStatus = default, bool searchable = false, AvatarStyles styles = default, List<string> tags = default, string thumbnailImageUrl = default, string unityPackageUrl = default, AvatarUnityPackageURLObject unityPackageUrlObject = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, int varVersion = 0)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AuthorId = authorId;
@@ -86,6 +87,7 @@ namespace VRChat.API.Model
             this.ImageUrl = imageUrl;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.ListingDate = listingDate;
+            this.MajorUpdatedAt = majorUpdatedAt;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Name = name;
             // Allow null values for required properties to handle unexpected API responses gracefully
@@ -221,6 +223,12 @@ namespace VRChat.API.Model
         public int LowestPrice { get; set; }
 
         /// <summary>
+        /// Gets or Sets MajorUpdatedAt
+        /// </summary>
+        [DataMember(Name = "major_updated_at", IsRequired = true, EmitDefaultValue = true)]
+        public DateTime MajorUpdatedAt { get; set; }
+
+        /// <summary>
         /// Gets or Sets Name
         /// </summary>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
@@ -330,6 +338,7 @@ namespace VRChat.API.Model
             sb.Append("  ListingDate: ").Append(ListingDate).Append("\n");
             sb.Append("  Lock: ").Append(Lock).Append("\n");
             sb.Append("  LowestPrice: ").Append(LowestPrice).Append("\n");
+            sb.Append("  MajorUpdatedAt: ").Append(MajorUpdatedAt).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  PendingUpload: ").Append(PendingUpload).Append("\n");
             sb.Append("  Performance: ").Append(Performance).Append("\n");
@@ -455,6 +464,10 @@ namespace VRChat.API.Model
                 (
                     this.LowestPrice == input.LowestPrice ||
                     this.LowestPrice.Equals(input.LowestPrice)
+                ) && 
+                (
+                    this.MajorUpdatedAt == input.MajorUpdatedAt ||
+                    this.MajorUpdatedAt.Equals(input.MajorUpdatedAt)
                 ) && 
                 (
                     this.Name == input.Name ||
@@ -589,6 +602,7 @@ namespace VRChat.API.Model
                 }
                 hashCode = (hashCode * 59) + this.Lock.GetHashCode();
                 hashCode = (hashCode * 59) + this.LowestPrice.GetHashCode();
+                hashCode = (hashCode * 59) + this.MajorUpdatedAt.GetHashCode();
                 if (this.Name != null)
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
