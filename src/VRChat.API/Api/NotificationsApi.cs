@@ -192,7 +192,7 @@ namespace VRChat.API.Api
         /// Retrieve all of the current user&#39;s notifications.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <returns>List&lt;NotificationV2&gt;</returns>
         List<NotificationV2> GetNotificationV2s(int? limit = default);
 
@@ -203,7 +203,7 @@ namespace VRChat.API.Api
         /// Retrieve all of the current user&#39;s notifications.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <returns>ApiResponse of List&lt;NotificationV2&gt;</returns>
         ApiResponse<List<NotificationV2>> GetNotificationV2sWithHttpInfo(int? limit = default);
         /// <summary>
@@ -502,7 +502,7 @@ namespace VRChat.API.Api
         /// Retrieve all of the current user&#39;s notifications.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;NotificationV2&gt;</returns>
         System.Threading.Tasks.Task<List<NotificationV2>> GetNotificationV2sAsync(int? limit = default, System.Threading.CancellationToken cancellationToken = default);
@@ -514,7 +514,7 @@ namespace VRChat.API.Api
         /// Retrieve all of the current user&#39;s notifications.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;NotificationV2&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<NotificationV2>>> GetNotificationV2sWithHttpInfoAsync(int? limit = default, System.Threading.CancellationToken cancellationToken = default);
@@ -1969,7 +1969,7 @@ namespace VRChat.API.Api
         /// List NotificationV2s Retrieve all of the current user&#39;s notifications.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <returns>List&lt;NotificationV2&gt;</returns>
         public List<NotificationV2> GetNotificationV2s(int? limit = default)
         {
@@ -1989,7 +1989,7 @@ namespace VRChat.API.Api
         /// List NotificationV2s Retrieve all of the current user&#39;s notifications.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <returns>ApiResponse of List&lt;NotificationV2&gt;</returns>
         public VRChat.API.Client.ApiResponse<List<NotificationV2>> GetNotificationV2sWithHttpInfo(int? limit = default)
         {
@@ -2038,7 +2038,7 @@ namespace VRChat.API.Api
         /// List NotificationV2s Retrieve all of the current user&#39;s notifications.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;NotificationV2&gt;</returns>
         public async System.Threading.Tasks.Task<List<NotificationV2>> GetNotificationV2sAsync(int? limit = default, System.Threading.CancellationToken cancellationToken = default)
@@ -2059,7 +2059,7 @@ namespace VRChat.API.Api
         /// List NotificationV2s Retrieve all of the current user&#39;s notifications.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">The maximum number of entries to get. (optional)</param>
+        /// <param name="limit">The maximum number of notifications to get. The route returns no more than one page, and takes no offset. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;NotificationV2&gt;)</returns>
         public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<NotificationV2>>> GetNotificationV2sWithHttpInfoAsync(int? limit = default, System.Threading.CancellationToken cancellationToken = default)

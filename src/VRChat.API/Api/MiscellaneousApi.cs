@@ -189,7 +189,7 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <returns>List&lt;InfoPush&gt;</returns>
         List<InfoPush> GetInfoPush(List<string> require, List<string> include, bool? discover = default);
@@ -202,7 +202,7 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <returns>ApiResponse of List&lt;InfoPush&gt;</returns>
         ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(List<string> require, List<string> include, bool? discover = default);
@@ -489,7 +489,7 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;InfoPush&gt;</returns>
@@ -503,7 +503,7 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;InfoPush&gt;)</returns>
@@ -1858,7 +1858,7 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <returns>List&lt;InfoPush&gt;</returns>
         public List<InfoPush> GetInfoPush(List<string> require, List<string> include, bool? discover = default)
@@ -1880,7 +1880,7 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <returns>ApiResponse of List&lt;InfoPush&gt;</returns>
         public VRChat.API.Client.ApiResponse<List<InfoPush>> GetInfoPushWithHttpInfo(List<string> require, List<string> include, bool? discover = default)
@@ -1941,7 +1941,7 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;InfoPush&gt;</returns>
@@ -1964,7 +1964,7 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="require">Filter by tags. An entry needs all of them.</param>
-        /// <param name="include">Filter by tags. An entry needs at least one of them. An empty &#x60;include&#x60; filters nothing.</param>
+        /// <param name="include">Filter by tags. An entry needs at least one of them.</param>
         /// <param name="discover"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;InfoPush&gt;)</returns>
