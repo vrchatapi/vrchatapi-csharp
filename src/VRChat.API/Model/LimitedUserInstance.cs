@@ -27,12 +27,6 @@ namespace VRChat.API.Model
     {
 
         /// <summary>
-        /// Gets or Sets AgeVerificationStatus
-        /// </summary>
-        [DataMember(Name = "ageVerificationStatus", IsRequired = true, EmitDefaultValue = true)]
-        public AgeVerificationStatus AgeVerificationStatus { get; set; }
-
-        /// <summary>
         /// Gets or Sets DeveloperType
         /// </summary>
         [DataMember(Name = "developerType", IsRequired = true, EmitDefaultValue = true)]
@@ -86,6 +80,7 @@ namespace VRChat.API.Model
         /// <param name="userIcon">userIcon.</param>
         public LimitedUserInstance(AgeVerificationStatus ageVerificationStatus = default, bool ageVerified = default, bool allowAvatarCopying = default, string bio = default, List<string> bioLinks = default, string currentAvatarImageUrl = default, List<string> currentAvatarTags = default, string currentAvatarThumbnailImageUrl = default, DateTime? dateJoined = default, DeveloperType developerType = default, string displayName = default, string friendKey = default, string id = default, string imageUrl = default, bool isFriend = default, DateTime? lastActivity = default, DateTime? lastMobile = default, string lastPlatform = default, string platform = default, string profilePicOverride = default, string profilePicOverrideThumbnail = default, string pronouns = default, UserState? state = default, UserStatus status = default, string statusDescription = default, List<string> tags = default, string userIcon = default)
         {
+            // Allow null values for required properties to handle unexpected API responses gracefully
             this.AgeVerificationStatus = ageVerificationStatus;
             this.AgeVerified = ageVerified;
             this.AllowAvatarCopying = allowAvatarCopying;
@@ -123,6 +118,12 @@ namespace VRChat.API.Model
             this.State = state;
             this.UserIcon = userIcon;
         }
+
+        /// <summary>
+        /// Gets or Sets AgeVerificationStatus
+        /// </summary>
+        [DataMember(Name = "ageVerificationStatus", IsRequired = true, EmitDefaultValue = true)]
+        public AgeVerificationStatus AgeVerificationStatus { get; set; }
 
         /// <summary>
         /// &#x60;true&#x60; if, user is age verified (not 18+).
@@ -340,7 +341,8 @@ namespace VRChat.API.Model
             return 
                 (
                     this.AgeVerificationStatus == input.AgeVerificationStatus ||
-                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus)
+                    (this.AgeVerificationStatus != null &&
+                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus))
                 ) && 
                 (
                     this.AgeVerified == input.AgeVerified ||
@@ -480,7 +482,10 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
+                if (this.AgeVerificationStatus != null)
+                {
+                    hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.AgeVerified.GetHashCode();
                 hashCode = (hashCode * 59) + this.AllowAvatarCopying.GetHashCode();
                 if (this.Bio != null)
