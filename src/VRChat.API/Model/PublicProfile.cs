@@ -27,6 +27,12 @@ namespace VRChat.API.Model
     {
 
         /// <summary>
+        /// Gets or Sets AgeVerificationStatus
+        /// </summary>
+        [DataMember(Name = "ageVerificationStatus", EmitDefaultValue = false)]
+        public AgeVerificationStatus? AgeVerificationStatus { get; set; }
+
+        /// <summary>
         /// Gets or Sets BackgroundType
         /// </summary>
         [DataMember(Name = "backgroundType", EmitDefaultValue = false)]
@@ -91,7 +97,7 @@ namespace VRChat.API.Model
         /// <param name="trustTags">trustTags.</param>
         /// <param name="userIcon">userIcon.</param>
         /// <param name="worldFavoriteLists">The owner&#39;s public world favorite groups..</param>
-        public PublicProfile(AgeVerificationStatus ageVerificationStatus = default, bool ageVerified = default, string backgroundGradientBottom = default, string backgroundGradientTop = default, string backgroundTemplateId = default, string backgroundTextureId = default, ProfileBackgroundType? backgroundType = default, List<Badge> badges = default, string bannerColor = default, string bannerCustomUrl = default, BannerType? bannerType = default, string bannerUrl = default, string bio = default, List<string> bioLinks = default, string currentAvatar = default, string currentAvatarAuthorName = default, string currentAvatarImageUrl = default, string currentAvatarName = default, List<string> currentAvatarTags = default, string currentAvatarThumbnailImageUrl = default, string displayName = default, ProfileGroups groups = default, bool hasVrcPlus = default, string iconFrame = default, string iconType = default, string iconUrl = default, string id = default, bool isEconomyCreator = default, List<string> languages = default, string nameplateEffect = default, string profileEffect = default, string pronouns = default, List<LimitedWorld> publicWorlds = default, ProfileRepresentedGroup representedGroup = default, UserStatus? status = default, string statusDescription = default, string themeButtonColor = default, string themeIconColor = default, PublicProfileThemeID themeId = default, string themeSubtextColor = default, List<ProfileTheme> themes = default, int totalPublicWorldsCount = default, List<string> trustTags = default, string userIcon = default, List<WorldFavoriteList> worldFavoriteLists = default)
+        public PublicProfile(AgeVerificationStatus? ageVerificationStatus = default, bool ageVerified = default, string backgroundGradientBottom = default, string backgroundGradientTop = default, string backgroundTemplateId = default, string backgroundTextureId = default, ProfileBackgroundType? backgroundType = default, List<Badge> badges = default, string bannerColor = default, string bannerCustomUrl = default, BannerType? bannerType = default, string bannerUrl = default, string bio = default, List<string> bioLinks = default, string currentAvatar = default, string currentAvatarAuthorName = default, string currentAvatarImageUrl = default, string currentAvatarName = default, List<string> currentAvatarTags = default, string currentAvatarThumbnailImageUrl = default, string displayName = default, ProfileGroups groups = default, bool hasVrcPlus = default, string iconFrame = default, string iconType = default, string iconUrl = default, string id = default, bool isEconomyCreator = default, List<string> languages = default, string nameplateEffect = default, string profileEffect = default, string pronouns = default, List<LimitedWorld> publicWorlds = default, ProfileRepresentedGroup representedGroup = default, UserStatus? status = default, string statusDescription = default, string themeButtonColor = default, string themeIconColor = default, PublicProfileThemeID themeId = default, string themeSubtextColor = default, List<ProfileTheme> themes = default, int totalPublicWorldsCount = default, List<string> trustTags = default, string userIcon = default, List<WorldFavoriteList> worldFavoriteLists = default)
         {
             this.AgeVerificationStatus = ageVerificationStatus;
             this.AgeVerified = ageVerified;
@@ -139,12 +145,6 @@ namespace VRChat.API.Model
             this.UserIcon = userIcon;
             this.WorldFavoriteLists = worldFavoriteLists;
         }
-
-        /// <summary>
-        /// Gets or Sets AgeVerificationStatus
-        /// </summary>
-        [DataMember(Name = "ageVerificationStatus", EmitDefaultValue = false)]
-        public AgeVerificationStatus AgeVerificationStatus { get; set; }
 
         /// <summary>
         /// &#x60;true&#x60; if, user is age verified (not 18+).
@@ -493,8 +493,7 @@ namespace VRChat.API.Model
             return 
                 (
                     this.AgeVerificationStatus == input.AgeVerificationStatus ||
-                    (this.AgeVerificationStatus != null &&
-                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus))
+                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus)
                 ) && 
                 (
                     this.AgeVerified == input.AgeVerified ||
@@ -728,10 +727,7 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.AgeVerificationStatus != null)
-                {
-                    hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
                 hashCode = (hashCode * 59) + this.AgeVerified.GetHashCode();
                 if (this.BackgroundGradientBottom != null)
                 {

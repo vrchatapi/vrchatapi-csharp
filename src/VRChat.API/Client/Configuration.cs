@@ -25,7 +25,7 @@ namespace VRChat.API.Client
         /// Version of the package.
         /// </summary>
         /// <value>Version of the package.</value>
-        public const string Version = "2.24.1-nightly.29";
+        public const string Version = "2.24.1-nightly.30";
 
         /// <summary>
         /// Identifier for ISO 8601 DateTime Format
@@ -531,8 +531,8 @@ namespace VRChat.API.Client
             string report = "C# SDK (VRChat.API) Debug Report:\n";
             report += "    OS: " + System.Environment.OSVersion + "\n";
             report += "    .NET Framework Version: " + System.Environment.Version  + "\n";
-            report += "    Version of the API: 1.23.1-nightly.29\n";
-            report += "    SDK Package Version: 2.24.1-nightly.29\n";
+            report += "    Version of the API: 1.23.1-nightly.30\n";
+            report += "    SDK Package Version: 2.24.1-nightly.30\n";
 
             return report;
         }

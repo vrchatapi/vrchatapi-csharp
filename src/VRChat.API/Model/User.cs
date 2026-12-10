@@ -27,6 +27,12 @@ namespace VRChat.API.Model
     {
 
         /// <summary>
+        /// Gets or Sets AgeVerificationStatus
+        /// </summary>
+        [DataMember(Name = "ageVerificationStatus", IsRequired = true, EmitDefaultValue = true)]
+        public AgeVerificationStatus AgeVerificationStatus { get; set; }
+
+        /// <summary>
         /// Gets or Sets BannerType
         /// </summary>
         [DataMember(Name = "bannerType", EmitDefaultValue = false)]
@@ -100,7 +106,6 @@ namespace VRChat.API.Model
         /// <param name="worldId">WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user..</param>
         public User(int acceptedPrivacyVersion = default, int acceptedTOSVersion = default, string accountDeletionDate = default, List<Object> accountDeletionLog = default, AgeVerificationStatus ageVerificationStatus = default, bool ageVerified = default, bool allowAvatarCopying = true, Object appleDetails = default, string bannerColor = default, BannerType? bannerType = default, string bannerUrl = default, DateOnly dateJoined = default, DeveloperType developerType = default, string discordId = default, string displayName = default, string friendKey = default, string friendRequestStatus = default, string iconFrame = default, string iconUrl = default, string id = default, string instanceId = default, bool isEconomyCreator = default, bool isFriend = default, UserActivityTimestamp lastActivity = default, UserActivityTimestamp lastLogin = default, string lastMobile = default, string lastPlatform = default, string location = default, string nameplateEffect = default, string note = default, string platform = default, string profileEffect = default, string pronouns = default, UserState state = default, UserStatus status = default, string statusDescription = default, List<string> tags = default, string travelingToInstance = default, string travelingToLocation = default, string travelingToWorld = default, string worldId = default)
         {
-            // Allow null values for required properties to handle unexpected API responses gracefully
             this.AgeVerificationStatus = ageVerificationStatus;
             this.AgeVerified = ageVerified;
             this.AllowAvatarCopying = allowAvatarCopying;
@@ -176,12 +181,6 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "accountDeletionLog", EmitDefaultValue = true)]
         public List<Object> AccountDeletionLog { get; set; }
-
-        /// <summary>
-        /// Gets or Sets AgeVerificationStatus
-        /// </summary>
-        [DataMember(Name = "ageVerificationStatus", IsRequired = true, EmitDefaultValue = true)]
-        public AgeVerificationStatus AgeVerificationStatus { get; set; }
 
         /// <summary>
         /// &#x60;true&#x60; if, user is age verified (not 18+).
@@ -491,8 +490,7 @@ namespace VRChat.API.Model
                 ) && 
                 (
                     this.AgeVerificationStatus == input.AgeVerificationStatus ||
-                    (this.AgeVerificationStatus != null &&
-                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus))
+                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus)
                 ) && 
                 (
                     this.AgeVerified == input.AgeVerified ||
@@ -687,10 +685,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.AccountDeletionLog.GetHashCode();
                 }
-                if (this.AgeVerificationStatus != null)
-                {
-                    hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
                 hashCode = (hashCode * 59) + this.AgeVerified.GetHashCode();
                 hashCode = (hashCode * 59) + this.AllowAvatarCopying.GetHashCode();
                 if (this.AppleDetails != null)
