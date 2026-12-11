@@ -20,9 +20,9 @@ using OpenAPIDateConverter = VRChat.API.Client.OpenAPIDateConverter;
 namespace VRChat.API.Model
 {
     /// <summary>
-    /// &#x60;verified&#x60; is obsolete.  User who have verified and are 18+ can switch to &#x60;plus18&#x60; status. 
+    /// Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member. 
     /// </summary>
-    /// <value>&#x60;verified&#x60; is obsolete.  User who have verified and are 18+ can switch to &#x60;plus18&#x60; status. </value>
+    /// <value>Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member. </value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum AgeVerificationStatus
     {
