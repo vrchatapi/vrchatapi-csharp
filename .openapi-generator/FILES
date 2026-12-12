@@ -660,9 +660,7 @@ src/VRChat.API/Model/WebsocketInstanceQueueJoinedEncoded.cs
 src/VRChat.API/Model/WebsocketInstanceQueueReady.cs
 src/VRChat.API/Model/WebsocketInstanceQueueReadyEncoded.cs
 src/VRChat.API/Model/WebsocketMessage.cs
-src/VRChat.API/Model/WebsocketMessageError.cs
 src/VRChat.API/Model/WebsocketMessageUnknown.cs
-src/VRChat.API/Model/WebsocketMessageUntyped.cs
 src/VRChat.API/Model/WebsocketModifiedImageUpdate.cs
 src/VRChat.API/Model/WebsocketModifiedImageUpdateEncoded.cs
 src/VRChat.API/Model/WebsocketNotification.cs
