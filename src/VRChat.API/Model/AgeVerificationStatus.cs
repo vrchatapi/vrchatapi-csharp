@@ -20,9 +20,9 @@ using OpenAPIDateConverter = VRChat.API.Client.OpenAPIDateConverter;
 namespace VRChat.API.Model
 {
     /// <summary>
-    /// Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member. 
+    /// Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member.  Older responses carried a third value, &#x60;verified&#x60;, which VRChat no longer returns. 
     /// </summary>
-    /// <value>Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member. </value>
+    /// <value>Age verification status of the user.  If the user is not age verified, the status is always &#x60;hidden&#x60; and cannot be changed. If the user is age verified and is 18+, the status can be changed to either &#x60;hidden&#x60; or &#x60;plus18&#x60;. The current user profile can be checked reliably for 18+ status using the &#x60;isAdult&#x60; member.  Older responses carried a third value, &#x60;verified&#x60;, which VRChat no longer returns. </value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum AgeVerificationStatus
     {
@@ -36,13 +36,7 @@ namespace VRChat.API.Model
         /// Enum hidden for value: hidden
         /// </summary>
         [EnumMember(Value = "hidden")]
-        hidden = 2,
-
-        /// <summary>
-        /// Enum verified for value: verified
-        /// </summary>
-        [EnumMember(Value = "verified")]
-        verified = 3
+        hidden = 2
     }
 
 }

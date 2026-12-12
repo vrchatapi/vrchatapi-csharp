@@ -27,6 +27,12 @@ namespace VRChat.API.Model
     {
 
         /// <summary>
+        /// Gets or Sets AgeVerificationStatus
+        /// </summary>
+        [DataMember(Name = "ageVerificationStatus", EmitDefaultValue = false)]
+        public AgeVerificationStatus? AgeVerificationStatus { get; set; }
+
+        /// <summary>
         /// Gets or Sets Status
         /// </summary>
         [DataMember(Name = "status", EmitDefaultValue = false)]
@@ -35,6 +41,7 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="UpdateUserRequest" /> class.
         /// </summary>
         /// <param name="acceptedTOSVersion">acceptedTOSVersion.</param>
+        /// <param name="ageVerificationStatus">ageVerificationStatus.</param>
         /// <param name="allowAvatarCopying">allowAvatarCopying.</param>
         /// <param name="allowWorldsToCountFriendsInInstance">The \&quot;Allow Worlds to Count Friends in Instance\&quot; setting, introduced under [Udon Methods for Friend Info](https://ask.vrchat.com/t/developer-update-24-september-2026/48972#p-90922-udon-methods-for-friend-info-13) in the Developer Update of September 24, 2026..</param>
         /// <param name="birthday">birthday.</param>
@@ -53,9 +60,10 @@ namespace VRChat.API.Model
         /// <param name="statusDescription">statusDescription.</param>
         /// <param name="tags">tags.</param>
         /// <param name="unsubscribe">unsubscribe.</param>
-        public UpdateUserRequest(int acceptedTOSVersion = default, bool allowAvatarCopying = default, bool allowWorldsToCountFriendsInInstance = default, DateOnly birthday = default, List<ContentFilter> contentFilters = default, string currentPassword = default, string displayName = default, string email = default, bool hasDiscordFriendsOptOut = default, bool hasSharedConnectionsOptOut = default, string homeLocation = default, bool isBoopingEnabled = default, string password = default, string pronouns = default, bool revertDisplayName = default, UserStatus? status = default, string statusDescription = default, List<string> tags = default, bool unsubscribe = default)
+        public UpdateUserRequest(int acceptedTOSVersion = default, AgeVerificationStatus? ageVerificationStatus = default, bool allowAvatarCopying = default, bool allowWorldsToCountFriendsInInstance = default, DateOnly birthday = default, List<ContentFilter> contentFilters = default, string currentPassword = default, string displayName = default, string email = default, bool hasDiscordFriendsOptOut = default, bool hasSharedConnectionsOptOut = default, string homeLocation = default, bool isBoopingEnabled = default, string password = default, string pronouns = default, bool revertDisplayName = default, UserStatus? status = default, string statusDescription = default, List<string> tags = default, bool unsubscribe = default)
         {
             this.AcceptedTOSVersion = acceptedTOSVersion;
+            this.AgeVerificationStatus = ageVerificationStatus;
             this.AllowAvatarCopying = allowAvatarCopying;
             this.AllowWorldsToCountFriendsInInstance = allowWorldsToCountFriendsInInstance;
             this.Birthday = birthday;
@@ -201,6 +209,7 @@ namespace VRChat.API.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateUserRequest {\n");
             sb.Append("  AcceptedTOSVersion: ").Append(AcceptedTOSVersion).Append("\n");
+            sb.Append("  AgeVerificationStatus: ").Append(AgeVerificationStatus).Append("\n");
             sb.Append("  AllowAvatarCopying: ").Append(AllowAvatarCopying).Append("\n");
             sb.Append("  AllowWorldsToCountFriendsInInstance: ").Append(AllowWorldsToCountFriendsInInstance).Append("\n");
             sb.Append("  Birthday: ").Append(Birthday).Append("\n");
@@ -257,6 +266,10 @@ namespace VRChat.API.Model
                 (
                     this.AcceptedTOSVersion == input.AcceptedTOSVersion ||
                     this.AcceptedTOSVersion.Equals(input.AcceptedTOSVersion)
+                ) && 
+                (
+                    this.AgeVerificationStatus == input.AgeVerificationStatus ||
+                    this.AgeVerificationStatus.Equals(input.AgeVerificationStatus)
                 ) && 
                 (
                     this.AllowAvatarCopying == input.AllowAvatarCopying ||
@@ -353,6 +366,7 @@ namespace VRChat.API.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + this.AcceptedTOSVersion.GetHashCode();
+                hashCode = (hashCode * 59) + this.AgeVerificationStatus.GetHashCode();
                 hashCode = (hashCode * 59) + this.AllowAvatarCopying.GetHashCode();
                 hashCode = (hashCode * 59) + this.AllowWorldsToCountFriendsInInstance.GetHashCode();
                 hashCode = (hashCode * 59) + this.Birthday.GetHashCode();
