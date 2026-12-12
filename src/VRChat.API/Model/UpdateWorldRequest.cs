@@ -34,6 +34,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateWorldRequest" /> class.
         /// </summary>
+        /// <param name="aiDisclosure">aiDisclosure.</param>
         /// <param name="assetUrl">assetUrl.</param>
         /// <param name="assetVersion">assetVersion.</param>
         /// <param name="authorId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed..</param>
@@ -52,8 +53,9 @@ namespace VRChat.API.Model
         /// <param name="unityPackageUrl">unityPackageUrl.</param>
         /// <param name="unityVersion">unityVersion (default to &quot;5.3.4p1&quot;).</param>
         /// <param name="urlList">urlList.</param>
-        public UpdateWorldRequest(string assetUrl = default, string assetVersion = default, string authorId = default, string authorName = default, int capacity = default, string description = default, List<string> disabledPropAbilities = default, string imageUrl = default, UpdateWorldRequestMetadata metadata = default, string name = default, string platform = default, string previewYoutubeId = default, int recommendedCapacity = default, ReleaseStatus? releaseStatus = default, List<string> tags = default, string unityPackageUrl = default, string unityVersion = @"5.3.4p1", List<string> urlList = default)
+        public UpdateWorldRequest(string aiDisclosure = default, string assetUrl = default, string assetVersion = default, string authorId = default, string authorName = default, int capacity = default, string description = default, List<string> disabledPropAbilities = default, string imageUrl = default, UpdateWorldRequestMetadata metadata = default, string name = default, string platform = default, string previewYoutubeId = default, int recommendedCapacity = default, ReleaseStatus? releaseStatus = default, List<string> tags = default, string unityPackageUrl = default, string unityVersion = @"5.3.4p1", List<string> urlList = default)
         {
+            this.AiDisclosure = aiDisclosure;
             this.AssetUrl = assetUrl;
             this.AssetVersion = assetVersion;
             this.AuthorId = authorId;
@@ -74,6 +76,12 @@ namespace VRChat.API.Model
             this.UnityVersion = unityVersion ?? @"5.3.4p1";
             this.UrlList = urlList;
         }
+
+        /// <summary>
+        /// Gets or Sets AiDisclosure
+        /// </summary>
+        [DataMember(Name = "aiDisclosure", EmitDefaultValue = false)]
+        public string AiDisclosure { get; set; }
 
         /// <summary>
         /// Gets or Sets AssetUrl
@@ -187,6 +195,7 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateWorldRequest {\n");
+            sb.Append("  AiDisclosure: ").Append(AiDisclosure).Append("\n");
             sb.Append("  AssetUrl: ").Append(AssetUrl).Append("\n");
             sb.Append("  AssetVersion: ").Append(AssetVersion).Append("\n");
             sb.Append("  AuthorId: ").Append(AuthorId).Append("\n");
@@ -240,6 +249,11 @@ namespace VRChat.API.Model
                 return false;
             }
             return 
+                (
+                    this.AiDisclosure == input.AiDisclosure ||
+                    (this.AiDisclosure != null &&
+                    this.AiDisclosure.Equals(input.AiDisclosure))
+                ) && 
                 (
                     this.AssetUrl == input.AssetUrl ||
                     (this.AssetUrl != null &&
@@ -341,6 +355,10 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.AiDisclosure != null)
+                {
+                    hashCode = (hashCode * 59) + this.AiDisclosure.GetHashCode();
+                }
                 if (this.AssetUrl != null)
                 {
                     hashCode = (hashCode * 59) + this.AssetUrl.GetHashCode();
@@ -415,6 +433,12 @@ namespace VRChat.API.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // AiDisclosure (string) maxLength
+            if (this.AiDisclosure != null && this.AiDisclosure.Length > 512)
+            {
+                yield return new ValidationResult("Invalid value for AiDisclosure, length must be less than 512.", new [] { "AiDisclosure" });
+            }
+
             // AssetUrl (string) minLength
             if (this.AssetUrl != null && this.AssetUrl.Length < 1)
             {

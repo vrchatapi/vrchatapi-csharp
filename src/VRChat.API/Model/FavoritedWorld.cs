@@ -39,6 +39,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FavoritedWorld" /> class.
         /// </summary>
+        /// <param name="aiDisclosure">The author&#39;s account of how AI was used in the world. Empty when the author gave none..</param>
         /// <param name="authorId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed..</param>
         /// <param name="authorName">authorName (required).</param>
         /// <param name="capacity">capacity (required).</param>
@@ -74,7 +75,7 @@ namespace VRChat.API.Model
         /// <param name="urlList">urlList.</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="visits">visits (default to 0).</param>
-        public FavoritedWorld(string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, string favoriteGroup = default, string favoriteId = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = default, int visits = 0)
+        public FavoritedWorld(string aiDisclosure = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, string favoriteGroup = default, string favoriteId = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = default, int visits = 0)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AuthorName = authorName;
@@ -88,6 +89,7 @@ namespace VRChat.API.Model
             this.ReleaseStatus = releaseStatus;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.ThumbnailImageUrl = thumbnailImageUrl;
+            this.AiDisclosure = aiDisclosure;
             this.AuthorId = authorId;
             this.CreatedAt = createdAt;
             this.DefaultContentSettings = defaultContentSettings;
@@ -118,6 +120,13 @@ namespace VRChat.API.Model
             this.VarVersion = varVersion;
             this.Visits = visits;
         }
+
+        /// <summary>
+        /// The author&#39;s account of how AI was used in the world. Empty when the author gave none.
+        /// </summary>
+        /// <value>The author&#39;s account of how AI was used in the world. Empty when the author gave none.</value>
+        [DataMember(Name = "aiDisclosure", EmitDefaultValue = false)]
+        public string AiDisclosure { get; set; }
 
         /// <summary>
         /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
@@ -333,6 +342,7 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class FavoritedWorld {\n");
+            sb.Append("  AiDisclosure: ").Append(AiDisclosure).Append("\n");
             sb.Append("  AuthorId: ").Append(AuthorId).Append("\n");
             sb.Append("  AuthorName: ").Append(AuthorName).Append("\n");
             sb.Append("  Capacity: ").Append(Capacity).Append("\n");
@@ -403,6 +413,11 @@ namespace VRChat.API.Model
                 return false;
             }
             return 
+                (
+                    this.AiDisclosure == input.AiDisclosure ||
+                    (this.AiDisclosure != null &&
+                    this.AiDisclosure.Equals(input.AiDisclosure))
+                ) && 
                 (
                     this.AuthorId == input.AuthorId ||
                     (this.AuthorId != null &&
@@ -581,6 +596,10 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.AiDisclosure != null)
+                {
+                    hashCode = (hashCode * 59) + this.AiDisclosure.GetHashCode();
+                }
                 if (this.AuthorId != null)
                 {
                     hashCode = (hashCode * 59) + this.AuthorId.GetHashCode();
@@ -690,6 +709,12 @@ namespace VRChat.API.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // AiDisclosure (string) maxLength
+            if (this.AiDisclosure != null && this.AiDisclosure.Length > 512)
+            {
+                yield return new ValidationResult("Invalid value for AiDisclosure, length must be less than 512.", new [] { "AiDisclosure" });
+            }
+
             // AuthorName (string) minLength
             if (this.AuthorName != null && this.AuthorName.Length < 1)
             {
