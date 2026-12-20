@@ -34,7 +34,7 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="GlobalInventoryItemAttributionCreator" /> class.
         /// </summary>
         /// <param name="customName">customName (required).</param>
-        /// <param name="userId">userId (required).</param>
+        /// <param name="userId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. (required).</param>
         public GlobalInventoryItemAttributionCreator(string customName = default, string userId = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
@@ -50,8 +50,9 @@ namespace VRChat.API.Model
         public string CustomName { get; set; }
 
         /// <summary>
-        /// Gets or Sets UserId
+        /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
         /// </summary>
+        /// <value>A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.</value>
         [DataMember(Name = "userId", IsRequired = true, EmitDefaultValue = true)]
         public string UserId { get; set; }
 

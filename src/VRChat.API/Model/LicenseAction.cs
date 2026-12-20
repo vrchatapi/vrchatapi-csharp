@@ -32,10 +32,16 @@ namespace VRChat.API.Model
         Have = 1,
 
         /// <summary>
+        /// Enum Interest for value: interest
+        /// </summary>
+        [EnumMember(Value = "interest")]
+        Interest = 2,
+
+        /// <summary>
         /// Enum Wear for value: wear
         /// </summary>
         [EnumMember(Value = "wear")]
-        Wear = 2
+        Wear = 3
     }
 
 }

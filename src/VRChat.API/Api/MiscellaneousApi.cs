@@ -23,21 +23,23 @@ namespace VRChat.API.Api
         /// Get Assigned Permissions
         /// </summary>
         /// <remarks>
-        /// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Returns the permissions granted to the current user.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>List&lt;Permission&gt;</returns>
-        List<Permission> GetAssignedPermissions();
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
+        /// <returns>AssignedPermissions</returns>
+        AssignedPermissions GetAssignedPermissions(bool? condensed = default);
 
         /// <summary>
         /// Get Assigned Permissions
         /// </summary>
         /// <remarks>
-        /// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Returns the permissions granted to the current user.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of List&lt;Permission&gt;</returns>
-        ApiResponse<List<Permission>> GetAssignedPermissionsWithHttpInfo();
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
+        /// <returns>ApiResponse of AssignedPermissions</returns>
+        ApiResponse<AssignedPermissions> GetAssignedPermissionsWithHttpInfo(bool? condensed = default);
         /// <summary>
         /// Get Beta Program
         /// </summary>
@@ -307,23 +309,25 @@ namespace VRChat.API.Api
         /// Get Assigned Permissions
         /// </summary>
         /// <remarks>
-        /// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Returns the permissions granted to the current user.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;Permission&gt;</returns>
-        System.Threading.Tasks.Task<List<Permission>> GetAssignedPermissionsAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of AssignedPermissions</returns>
+        System.Threading.Tasks.Task<AssignedPermissions> GetAssignedPermissionsAsync(bool? condensed = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Assigned Permissions
         /// </summary>
         /// <remarks>
-        /// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Returns the permissions granted to the current user.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;Permission&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Permission>>> GetAssignedPermissionsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (AssignedPermissions)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AssignedPermissions>> GetAssignedPermissionsWithHttpInfoAsync(bool? condensed = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Beta Program
         /// </summary>
@@ -818,13 +822,14 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Get Assigned Permissions Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Get Assigned Permissions Returns the permissions granted to the current user.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>List&lt;Permission&gt;</returns>
-        public List<Permission> GetAssignedPermissions()
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
+        /// <returns>AssignedPermissions</returns>
+        public AssignedPermissions GetAssignedPermissions(bool? condensed = default)
         {
-            VRChat.API.Client.ApiResponse<List<Permission>> localVarResponse = GetAssignedPermissionsWithHttpInfo();
+            VRChat.API.Client.ApiResponse<AssignedPermissions> localVarResponse = GetAssignedPermissionsWithHttpInfo(condensed);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAssignedPermissions", localVarResponse);
@@ -837,11 +842,12 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Get Assigned Permissions Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Get Assigned Permissions Returns the permissions granted to the current user.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of List&lt;Permission&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<Permission>> GetAssignedPermissionsWithHttpInfo()
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
+        /// <returns>ApiResponse of AssignedPermissions</returns>
+        public VRChat.API.Client.ApiResponse<AssignedPermissions> GetAssignedPermissionsWithHttpInfo(bool? condensed = default)
         {
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
 
@@ -859,6 +865,10 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (condensed != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "condensed", condensed));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support
@@ -870,25 +880,26 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = this.Client.Get<List<Permission>>("/auth/permissions", localVarRequestOptions, this.Configuration);
+                var localVarResponse = this.Client.Get<AssignedPermissions>("/auth/permissions", localVarRequestOptions, this.Configuration);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<List<Permission>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<Permission>), ex.Message);
+                return new VRChat.API.Client.ApiResponse<AssignedPermissions>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(AssignedPermissions), ex.Message);
             }
         }
 
         /// <summary>
-        /// Get Assigned Permissions Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Get Assigned Permissions Returns the permissions granted to the current user.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;Permission&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Permission>> GetAssignedPermissionsAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of AssignedPermissions</returns>
+        public async System.Threading.Tasks.Task<AssignedPermissions> GetAssignedPermissionsAsync(bool? condensed = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<Permission>> localVarResponse = await GetAssignedPermissionsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<AssignedPermissions> localVarResponse = await GetAssignedPermissionsWithHttpInfoAsync(condensed, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAssignedPermissions", localVarResponse);
@@ -901,12 +912,13 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Get Assigned Permissions Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+        /// Get Assigned Permissions Returns the permissions granted to the current user.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="condensed">Return an object keyed by permission name instead of a list. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;Permission&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Permission>>> GetAssignedPermissionsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (AssignedPermissions)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<AssignedPermissions>> GetAssignedPermissionsWithHttpInfoAsync(bool? condensed = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
@@ -926,6 +938,10 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (condensed != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "condensed", condensed));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support
@@ -937,13 +953,13 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = await this.AsynchronousClient.GetAsync<List<Permission>>("/auth/permissions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                var localVarResponse = await this.AsynchronousClient.GetAsync<AssignedPermissions>("/auth/permissions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<List<Permission>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<Permission>), ex.Message);
+                return new VRChat.API.Client.ApiResponse<AssignedPermissions>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(AssignedPermissions), ex.Message);
             }
         }
 

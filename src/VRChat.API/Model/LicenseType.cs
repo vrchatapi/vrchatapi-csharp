@@ -32,22 +32,34 @@ namespace VRChat.API.Model
         Avatar = 1,
 
         /// <summary>
+        /// Enum Item for value: item
+        /// </summary>
+        [EnumMember(Value = "item")]
+        Item = 2,
+
+        /// <summary>
         /// Enum LicenseGroup for value: licenseGroup
         /// </summary>
         [EnumMember(Value = "licenseGroup")]
-        LicenseGroup = 2,
+        LicenseGroup = 3,
 
         /// <summary>
         /// Enum Permission for value: permission
         /// </summary>
         [EnumMember(Value = "permission")]
-        Permission = 3,
+        Permission = 4,
 
         /// <summary>
         /// Enum Product for value: product
         /// </summary>
         [EnumMember(Value = "product")]
-        Product = 4
+        Product = 5,
+
+        /// <summary>
+        /// Enum Role for value: role
+        /// </summary>
+        [EnumMember(Value = "role")]
+        Role = 6
     }
 
 }

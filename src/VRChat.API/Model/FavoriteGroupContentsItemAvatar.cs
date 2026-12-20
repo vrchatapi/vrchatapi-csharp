@@ -57,7 +57,7 @@ namespace VRChat.API.Model
         /// <param name="tags">tags (required).</param>
         /// <param name="avatar">avatar.</param>
         /// <param name="type">type (required).</param>
-        public FavoriteGroupContentsItemAvatar(string favoriteId = default, string id = default, List<string> tags = default, Avatar avatar = default, TypeEnum type = default)
+        public FavoriteGroupContentsItemAvatar(string favoriteId = default, string id = default, List<string> tags = default, FavoriteGroupAvatar avatar = default, TypeEnum type = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.FavoriteId = favoriteId;
@@ -91,7 +91,7 @@ namespace VRChat.API.Model
         /// Gets or Sets Avatar
         /// </summary>
         [DataMember(Name = "avatar", EmitDefaultValue = false)]
-        public Avatar Avatar { get; set; }
+        public FavoriteGroupAvatar Avatar { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

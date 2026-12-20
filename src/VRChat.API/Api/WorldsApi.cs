@@ -352,6 +352,29 @@ namespace VRChat.API.Api
         /// <returns>ApiResponse of World</returns>
         ApiResponse<World> GetWorldWithHttpInfo(string worldId);
         /// <summary>
+        /// Get World Feedback
+        /// </summary>
+        /// <remarks>
+        /// Returns the report totals for a version of a world the caller owns.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <returns>WorldFeedback</returns>
+        WorldFeedback GetWorldFeedback(string worldId, int versionId);
+
+        /// <summary>
+        /// Get World Feedback
+        /// </summary>
+        /// <remarks>
+        /// Returns the report totals for a version of a world the caller owns.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <returns>ApiResponse of WorldFeedback</returns>
+        ApiResponse<WorldFeedback> GetWorldFeedbackWithHttpInfo(string worldId, int versionId);
+        /// <summary>
         /// Get World Instance
         /// </summary>
         /// <remarks>
@@ -966,6 +989,31 @@ namespace VRChat.API.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (World)</returns>
         System.Threading.Tasks.Task<ApiResponse<World>> GetWorldWithHttpInfoAsync(string worldId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get World Feedback
+        /// </summary>
+        /// <remarks>
+        /// Returns the report totals for a version of a world the caller owns.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldFeedback</returns>
+        System.Threading.Tasks.Task<WorldFeedback> GetWorldFeedbackAsync(string worldId, int versionId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get World Feedback
+        /// </summary>
+        /// <remarks>
+        /// Returns the report totals for a version of a world the caller owns.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldFeedback)</returns>
+        System.Threading.Tasks.Task<ApiResponse<WorldFeedback>> GetWorldFeedbackWithHttpInfoAsync(string worldId, int versionId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get World Instance
         /// </summary>
@@ -3632,6 +3680,156 @@ namespace VRChat.API.Api
             {
                 // Return response with error information instead of throwing
                 return new VRChat.API.Client.ApiResponse<World>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(World), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get World Feedback Returns the report totals for a version of a world the caller owns.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <returns>WorldFeedback</returns>
+        public WorldFeedback GetWorldFeedback(string worldId, int versionId)
+        {
+            VRChat.API.Client.ApiResponse<WorldFeedback> localVarResponse = GetWorldFeedbackWithHttpInfo(worldId, versionId);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetWorldFeedback", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get World Feedback Returns the report totals for a version of a world the caller owns.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <returns>ApiResponse of WorldFeedback</returns>
+        public VRChat.API.Client.ApiResponse<WorldFeedback> GetWorldFeedbackWithHttpInfo(string worldId, int versionId)
+        {
+            // verify the required parameter 'worldId' is set
+            if (worldId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'worldId' when calling WorldsApi->GetWorldFeedback");
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("worldId", VRChat.API.Client.ClientUtils.ParameterToString(worldId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("versionId", VRChat.API.Client.ClientUtils.ParameterToString(versionId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = this.Client.Get<WorldFeedback>("/worlds/{worldId}/{versionId}/feedback", localVarRequestOptions, this.Configuration);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<WorldFeedback>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(WorldFeedback), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get World Feedback Returns the report totals for a version of a world the caller owns.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldFeedback</returns>
+        public async System.Threading.Tasks.Task<WorldFeedback> GetWorldFeedbackAsync(string worldId, int versionId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            VRChat.API.Client.ApiResponse<WorldFeedback> localVarResponse = await GetWorldFeedbackWithHttpInfoAsync(worldId, versionId, cancellationToken).ConfigureAwait(false);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetWorldFeedback", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get World Feedback Returns the report totals for a version of a world the caller owns.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="worldId">Must be a valid world ID.</param>
+        /// <param name="versionId">Version ID of the asset.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldFeedback)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<WorldFeedback>> GetWorldFeedbackWithHttpInfoAsync(string worldId, int versionId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'worldId' is set
+            if (worldId == null)
+                throw new VRChat.API.Client.ApiException(400, "Missing required parameter 'worldId' when calling WorldsApi->GetWorldFeedback");
+
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("worldId", VRChat.API.Client.ClientUtils.ParameterToString(worldId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("versionId", VRChat.API.Client.ClientUtils.ParameterToString(versionId)); // path parameter
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = await this.AsynchronousClient.GetAsync<WorldFeedback>("/worlds/{worldId}/{versionId}/feedback", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<WorldFeedback>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(WorldFeedback), ex.Message);
             }
         }
 

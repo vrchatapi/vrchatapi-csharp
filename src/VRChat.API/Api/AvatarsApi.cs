@@ -111,8 +111,9 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <returns>Avatar</returns>
-        Avatar GetAvatar(string avatarId);
+        Avatar GetAvatar(string avatarId, bool? getListingData = default);
 
         /// <summary>
         /// Get Avatar
@@ -122,8 +123,9 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <returns>ApiResponse of Avatar</returns>
-        ApiResponse<Avatar> GetAvatarWithHttpInfo(string avatarId);
+        ApiResponse<Avatar> GetAvatarWithHttpInfo(string avatarId, bool? getListingData = default);
         /// <summary>
         /// Get Avatar Styles
         /// </summary>
@@ -488,9 +490,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Avatar</returns>
-        System.Threading.Tasks.Task<Avatar> GetAvatarAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Avatar> GetAvatarAsync(string avatarId, bool? getListingData = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Avatar
@@ -500,9 +503,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Avatar)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Avatar>> GetAvatarWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Avatar>> GetAvatarWithHttpInfoAsync(string avatarId, bool? getListingData = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Avatar Styles
         /// </summary>
@@ -1562,10 +1566,11 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <returns>Avatar</returns>
-        public Avatar GetAvatar(string avatarId)
+        public Avatar GetAvatar(string avatarId, bool? getListingData = default)
         {
-            VRChat.API.Client.ApiResponse<Avatar> localVarResponse = GetAvatarWithHttpInfo(avatarId);
+            VRChat.API.Client.ApiResponse<Avatar> localVarResponse = GetAvatarWithHttpInfo(avatarId, getListingData);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAvatar", localVarResponse);
@@ -1582,8 +1587,9 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <returns>ApiResponse of Avatar</returns>
-        public VRChat.API.Client.ApiResponse<Avatar> GetAvatarWithHttpInfo(string avatarId)
+        public VRChat.API.Client.ApiResponse<Avatar> GetAvatarWithHttpInfo(string avatarId, bool? getListingData = default)
         {
             // verify the required parameter 'avatarId' is set
             if (avatarId == null)
@@ -1606,6 +1612,10 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("avatarId", VRChat.API.Client.ClientUtils.ParameterToString(avatarId)); // path parameter
+            if (getListingData != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "getListingData", getListingData));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support
@@ -1632,11 +1642,12 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Avatar</returns>
-        public async System.Threading.Tasks.Task<Avatar> GetAvatarAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Avatar> GetAvatarAsync(string avatarId, bool? getListingData = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<Avatar> localVarResponse = await GetAvatarWithHttpInfoAsync(avatarId, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<Avatar> localVarResponse = await GetAvatarWithHttpInfoAsync(avatarId, getListingData, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAvatar", localVarResponse);
@@ -1653,9 +1664,10 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
+        /// <param name="getListingData"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Avatar)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<Avatar>> GetAvatarWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<Avatar>> GetAvatarWithHttpInfoAsync(string avatarId, bool? getListingData = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'avatarId' is set
             if (avatarId == null)
@@ -1680,6 +1692,10 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("avatarId", VRChat.API.Client.ClientUtils.ParameterToString(avatarId)); // path parameter
+            if (getListingData != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "getListingData", getListingData));
+            }
 
             // authentication (authCookie) required
             // cookie parameter support

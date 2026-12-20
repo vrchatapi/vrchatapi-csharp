@@ -29,7 +29,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Gets or Sets AnimationStyle
         /// </summary>
-        [DataMember(Name = "animationStyle", EmitDefaultValue = false)]
+        [DataMember(Name = "animationStyle", EmitDefaultValue = true)]
         public ImageAnimationStyle? AnimationStyle { get; set; }
 
         /// <summary>
@@ -67,10 +67,11 @@ namespace VRChat.API.Model
         /// <param name="mimeType">mimeType (required).</param>
         /// <param name="modifiedThumbnailFileName">modifiedThumbnailFileName.</param>
         /// <param name="name">name (required).</param>
+        /// <param name="order">order.</param>
         /// <param name="ownerId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. (required).</param>
         /// <param name="tags">tags (required).</param>
         /// <param name="versions">versions (required).</param>
-        public File(ImageAnimationStyle? animationStyle = default, string extension = default, int frames = default, int framesOverTime = default, string id = default, ImageLoopStyle? loopStyle = default, ImageMask? maskTag = default, MIMEType mimeType = default, string modifiedThumbnailFileName = default, string name = default, string ownerId = default, List<string> tags = default, List<FileVersion> versions = default)
+        public File(ImageAnimationStyle? animationStyle = default, string extension = default, int frames = default, int framesOverTime = default, string id = default, ImageLoopStyle? loopStyle = default, ImageMask? maskTag = default, MIMEType mimeType = default, string modifiedThumbnailFileName = default, string name = default, int order = default, string ownerId = default, List<string> tags = default, List<FileVersion> versions = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Extension = extension;
@@ -91,6 +92,7 @@ namespace VRChat.API.Model
             this.LoopStyle = loopStyle;
             this.MaskTag = maskTag;
             this.ModifiedThumbnailFileName = modifiedThumbnailFileName;
+            this.Order = order;
         }
 
         /// <summary>
@@ -132,6 +134,12 @@ namespace VRChat.API.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or Sets Order
+        /// </summary>
+        [DataMember(Name = "order", EmitDefaultValue = false)]
+        public int Order { get; set; }
+
+        /// <summary>
         /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
         /// </summary>
         /// <value>A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.</value>
@@ -168,6 +176,7 @@ namespace VRChat.API.Model
             sb.Append("  MimeType: ").Append(MimeType).Append("\n");
             sb.Append("  ModifiedThumbnailFileName: ").Append(ModifiedThumbnailFileName).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Order: ").Append(Order).Append("\n");
             sb.Append("  OwnerId: ").Append(OwnerId).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("  Versions: ").Append(Versions).Append("\n");
@@ -251,6 +260,10 @@ namespace VRChat.API.Model
                     this.Name.Equals(input.Name))
                 ) && 
                 (
+                    this.Order == input.Order ||
+                    this.Order.Equals(input.Order)
+                ) && 
+                (
                     this.OwnerId == input.OwnerId ||
                     (this.OwnerId != null &&
                     this.OwnerId.Equals(input.OwnerId))
@@ -300,6 +313,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.Name.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.Order.GetHashCode();
                 if (this.OwnerId != null)
                 {
                     hashCode = (hashCode * 59) + this.OwnerId.GetHashCode();

@@ -52,7 +52,7 @@ namespace VRChat.API.Model
         /// <param name="listingDisplayName">listingDisplayName (required).</param>
         /// <param name="listingId">listingId (required).</param>
         /// <param name="listingImageId">listingImageId (required).</param>
-        /// <param name="listingSubtitle">listingSubtitle (required).</param>
+        /// <param name="listingSubtitle">listingSubtitle.</param>
         /// <param name="listingType">listingType (required).</param>
         /// <param name="products">products (required).</param>
         /// <param name="purchaseActive">purchaseActive (required).</param>
@@ -65,22 +65,47 @@ namespace VRChat.API.Model
         /// <param name="purchaseFee">purchaseFee.</param>
         /// <param name="purchaseId">purchaseId (required).</param>
         /// <param name="purchaseLatest">purchaseLatest (required).</param>
+        /// <param name="purchaseOriginalEndDate">purchaseOriginalEndDate.</param>
         /// <param name="purchasePrice">purchasePrice (required).</param>
         /// <param name="purchaseQuantity">purchaseQuantity (required).</param>
         /// <param name="purchaseStartDate">purchaseStartDate (required).</param>
-        /// <param name="purchaseToken">purchaseToken (required).</param>
+        /// <param name="purchaseToken">purchaseToken.</param>
         /// <param name="purchaseType">purchaseType (required).</param>
         /// <param name="purchaseUnitPrice">purchaseUnitPrice (required).</param>
         /// <param name="purchaseValue">purchaseValue.</param>
         /// <param name="receiverDisplayName">receiverDisplayName (required).</param>
         /// <param name="receiverId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. (required).</param>
         /// <param name="recurrable">recurrable (required).</param>
+        /// <param name="refundLedgerTransactionId">refundLedgerTransactionId.</param>
+        /// <param name="refundReason">refundReason.</param>
+        /// <param name="refundReasonType">refundReasonType.</param>
+        /// <param name="refundStatus">refundStatus.</param>
+        /// <param name="refundTokens">refundTokens.</param>
+        /// <param name="refundType">refundType.</param>
         /// <param name="refundable">refundable (required).</param>
+        /// <param name="refunded">refunded.</param>
+        /// <param name="refundedBy">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed..</param>
+        /// <param name="refundedOn">refundedOn.</param>
+        /// <param name="refundedStacks">refundedStacks.</param>
         /// <param name="sellerDisplayName">sellerDisplayName (required).</param>
         /// <param name="sellerId">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed. (required).</param>
+        /// <param name="stackDuration">stackDuration.</param>
+        /// <param name="stackDurationType">stackDurationType.</param>
+        /// <param name="stackPrice">stackPrice.</param>
+        /// <param name="stackQuantity">stackQuantity.</param>
+        /// <param name="stackQuantityConsumed">stackQuantityConsumed.</param>
+        /// <param name="stackQuantityConsumedAtPurchase">stackQuantityConsumedAtPurchase.</param>
+        /// <param name="stackQuantityUnconsumed">stackQuantityUnconsumed.</param>
+        /// <param name="stackQuantityUnconsumedAtPurchase">stackQuantityUnconsumedAtPurchase.</param>
+        /// <param name="stackQuantityVoided">stackQuantityVoided.</param>
         /// <param name="stackable">stackable (required).</param>
+        /// <param name="voided">voided.</param>
+        /// <param name="voidedBy">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed..</param>
+        /// <param name="voidedCompletely">voidedCompletely.</param>
+        /// <param name="voidedOn">voidedOn.</param>
+        /// <param name="voidedStacks">voidedStacks.</param>
         /// <param name="willRecur">willRecur (required).</param>
-        public ProductPurchase(string buyerDisplayName = default, string buyerId = default, bool firstParty = default, bool isBuyer = default, bool isGift = default, bool isReceiver = default, bool isSeller = default, int ledgerTransactionId = default, bool listingCurrentlyAvailable = default, string listingDescription = default, string listingDisplayName = default, string listingId = default, string listingImageId = default, string listingSubtitle = default, ProductListingType listingType = default, List<ProductPurchaseProduct> products = default, bool purchaseActive = default, ProductPurchaseContext purchaseContext = default, string purchaseCurrentStatus = default, DateTime purchaseDate = default, int purchaseDuration = default, string purchaseDurationType = default, DateTime? purchaseEndDate = default, int purchaseFee = default, string purchaseId = default, bool purchaseLatest = default, int purchasePrice = default, int purchaseQuantity = default, DateTime? purchaseStartDate = default, Object purchaseToken = default, string purchaseType = default, int purchaseUnitPrice = default, int purchaseValue = default, string receiverDisplayName = default, string receiverId = default, bool recurrable = default, bool refundable = default, string sellerDisplayName = default, string sellerId = default, bool stackable = default, bool willRecur = default)
+        public ProductPurchase(string buyerDisplayName = default, string buyerId = default, bool firstParty = default, bool isBuyer = default, bool isGift = default, bool isReceiver = default, bool isSeller = default, int ledgerTransactionId = default, bool listingCurrentlyAvailable = default, string listingDescription = default, string listingDisplayName = default, string listingId = default, string listingImageId = default, string listingSubtitle = default, ProductListingType listingType = default, List<ProductPurchaseProduct> products = default, bool purchaseActive = default, ProductPurchaseContext purchaseContext = default, string purchaseCurrentStatus = default, DateTime purchaseDate = default, int purchaseDuration = default, string purchaseDurationType = default, DateTime? purchaseEndDate = default, int purchaseFee = default, string purchaseId = default, bool purchaseLatest = default, DateTime purchaseOriginalEndDate = default, int purchasePrice = default, int purchaseQuantity = default, DateTime? purchaseStartDate = default, Object purchaseToken = default, string purchaseType = default, int purchaseUnitPrice = default, int purchaseValue = default, string receiverDisplayName = default, string receiverId = default, bool recurrable = default, int refundLedgerTransactionId = default, string refundReason = default, string refundReasonType = default, string refundStatus = default, int refundTokens = default, string refundType = default, bool refundable = default, bool refunded = default, string refundedBy = default, DateTime refundedOn = default, List<string> refundedStacks = default, string sellerDisplayName = default, string sellerId = default, int stackDuration = default, string stackDurationType = default, int stackPrice = default, int stackQuantity = default, int stackQuantityConsumed = default, int stackQuantityConsumedAtPurchase = default, int stackQuantityUnconsumed = default, int stackQuantityUnconsumedAtPurchase = default, int stackQuantityVoided = default, bool stackable = default, bool voided = default, string voidedBy = default, bool voidedCompletely = default, DateTime voidedOn = default, List<string> voidedStacks = default, bool willRecur = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.BuyerDisplayName = buyerDisplayName;
@@ -97,8 +122,6 @@ namespace VRChat.API.Model
             this.ListingId = listingId;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.ListingImageId = listingImageId;
-            // Allow null values for required properties to handle unexpected API responses gracefully
-            this.ListingSubtitle = listingSubtitle;
             this.ListingType = listingType;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Products = products;
@@ -118,8 +141,6 @@ namespace VRChat.API.Model
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.PurchaseStartDate = purchaseStartDate;
             // Allow null values for required properties to handle unexpected API responses gracefully
-            this.PurchaseToken = purchaseToken;
-            // Allow null values for required properties to handle unexpected API responses gracefully
             this.PurchaseType = purchaseType;
             this.PurchaseUnitPrice = purchaseUnitPrice;
             // Allow null values for required properties to handle unexpected API responses gracefully
@@ -137,10 +158,37 @@ namespace VRChat.API.Model
             this.FirstParty = firstParty;
             this.LedgerTransactionId = ledgerTransactionId;
             this.ListingDescription = listingDescription;
+            this.ListingSubtitle = listingSubtitle;
             this.PurchaseDuration = purchaseDuration;
             this.PurchaseDurationType = purchaseDurationType;
             this.PurchaseFee = purchaseFee;
+            this.PurchaseOriginalEndDate = purchaseOriginalEndDate;
+            this.PurchaseToken = purchaseToken;
             this.PurchaseValue = purchaseValue;
+            this.RefundLedgerTransactionId = refundLedgerTransactionId;
+            this.RefundReason = refundReason;
+            this.RefundReasonType = refundReasonType;
+            this.RefundStatus = refundStatus;
+            this.RefundTokens = refundTokens;
+            this.RefundType = refundType;
+            this.Refunded = refunded;
+            this.RefundedBy = refundedBy;
+            this.RefundedOn = refundedOn;
+            this.RefundedStacks = refundedStacks;
+            this.StackDuration = stackDuration;
+            this.StackDurationType = stackDurationType;
+            this.StackPrice = stackPrice;
+            this.StackQuantity = stackQuantity;
+            this.StackQuantityConsumed = stackQuantityConsumed;
+            this.StackQuantityConsumedAtPurchase = stackQuantityConsumedAtPurchase;
+            this.StackQuantityUnconsumed = stackQuantityUnconsumed;
+            this.StackQuantityUnconsumedAtPurchase = stackQuantityUnconsumedAtPurchase;
+            this.StackQuantityVoided = stackQuantityVoided;
+            this.Voided = voided;
+            this.VoidedBy = voidedBy;
+            this.VoidedCompletely = voidedCompletely;
+            this.VoidedOn = voidedOn;
+            this.VoidedStacks = voidedStacks;
         }
 
         /// <summary>
@@ -225,7 +273,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Gets or Sets ListingSubtitle
         /// </summary>
-        [DataMember(Name = "listingSubtitle", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "listingSubtitle", EmitDefaultValue = false)]
         public string ListingSubtitle { get; set; }
 
         /// <summary>
@@ -295,6 +343,12 @@ namespace VRChat.API.Model
         public bool PurchaseLatest { get; set; }
 
         /// <summary>
+        /// Gets or Sets PurchaseOriginalEndDate
+        /// </summary>
+        [DataMember(Name = "purchaseOriginalEndDate", EmitDefaultValue = false)]
+        public DateTime PurchaseOriginalEndDate { get; set; }
+
+        /// <summary>
         /// Gets or Sets PurchasePrice
         /// </summary>
         [DataMember(Name = "purchasePrice", IsRequired = true, EmitDefaultValue = true)]
@@ -315,7 +369,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Gets or Sets PurchaseToken
         /// </summary>
-        [DataMember(Name = "purchaseToken", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "purchaseToken", EmitDefaultValue = true)]
         public Object PurchaseToken { get; set; }
 
         /// <summary>
@@ -356,10 +410,71 @@ namespace VRChat.API.Model
         public bool Recurrable { get; set; }
 
         /// <summary>
+        /// Gets or Sets RefundLedgerTransactionId
+        /// </summary>
+        [DataMember(Name = "refundLedgerTransactionId", EmitDefaultValue = false)]
+        public int RefundLedgerTransactionId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundReason
+        /// </summary>
+        [DataMember(Name = "refundReason", EmitDefaultValue = false)]
+        public string RefundReason { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundReasonType
+        /// </summary>
+        [DataMember(Name = "refundReasonType", EmitDefaultValue = false)]
+        public string RefundReasonType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundStatus
+        /// </summary>
+        [DataMember(Name = "refundStatus", EmitDefaultValue = false)]
+        public string RefundStatus { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundTokens
+        /// </summary>
+        [DataMember(Name = "refundTokens", EmitDefaultValue = false)]
+        public int RefundTokens { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundType
+        /// </summary>
+        [DataMember(Name = "refundType", EmitDefaultValue = false)]
+        public string RefundType { get; set; }
+
+        /// <summary>
         /// Gets or Sets Refundable
         /// </summary>
         [DataMember(Name = "refundable", IsRequired = true, EmitDefaultValue = true)]
         public bool Refundable { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Refunded
+        /// </summary>
+        [DataMember(Name = "refunded", EmitDefaultValue = true)]
+        public bool Refunded { get; set; }
+
+        /// <summary>
+        /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
+        /// </summary>
+        /// <value>A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.</value>
+        [DataMember(Name = "refundedBy", EmitDefaultValue = false)]
+        public string RefundedBy { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundedOn
+        /// </summary>
+        [DataMember(Name = "refundedOn", EmitDefaultValue = false)]
+        public DateTime RefundedOn { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RefundedStacks
+        /// </summary>
+        [DataMember(Name = "refundedStacks", EmitDefaultValue = false)]
+        public List<string> RefundedStacks { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerDisplayName
@@ -375,10 +490,95 @@ namespace VRChat.API.Model
         public string SellerId { get; set; }
 
         /// <summary>
+        /// Gets or Sets StackDuration
+        /// </summary>
+        [DataMember(Name = "stackDuration", EmitDefaultValue = false)]
+        public int StackDuration { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackDurationType
+        /// </summary>
+        [DataMember(Name = "stackDurationType", EmitDefaultValue = false)]
+        public string StackDurationType { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackPrice
+        /// </summary>
+        [DataMember(Name = "stackPrice", EmitDefaultValue = false)]
+        public int StackPrice { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantity
+        /// </summary>
+        [DataMember(Name = "stackQuantity", EmitDefaultValue = false)]
+        public int StackQuantity { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantityConsumed
+        /// </summary>
+        [DataMember(Name = "stackQuantityConsumed", EmitDefaultValue = false)]
+        public int StackQuantityConsumed { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantityConsumedAtPurchase
+        /// </summary>
+        [DataMember(Name = "stackQuantityConsumedAtPurchase", EmitDefaultValue = false)]
+        public int StackQuantityConsumedAtPurchase { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantityUnconsumed
+        /// </summary>
+        [DataMember(Name = "stackQuantityUnconsumed", EmitDefaultValue = false)]
+        public int StackQuantityUnconsumed { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantityUnconsumedAtPurchase
+        /// </summary>
+        [DataMember(Name = "stackQuantityUnconsumedAtPurchase", EmitDefaultValue = false)]
+        public int StackQuantityUnconsumedAtPurchase { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StackQuantityVoided
+        /// </summary>
+        [DataMember(Name = "stackQuantityVoided", EmitDefaultValue = false)]
+        public int StackQuantityVoided { get; set; }
+
+        /// <summary>
         /// Gets or Sets Stackable
         /// </summary>
         [DataMember(Name = "stackable", IsRequired = true, EmitDefaultValue = true)]
         public bool Stackable { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Voided
+        /// </summary>
+        [DataMember(Name = "voided", EmitDefaultValue = true)]
+        public bool Voided { get; set; }
+
+        /// <summary>
+        /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
+        /// </summary>
+        /// <value>A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.</value>
+        [DataMember(Name = "voidedBy", EmitDefaultValue = false)]
+        public string VoidedBy { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VoidedCompletely
+        /// </summary>
+        [DataMember(Name = "voidedCompletely", EmitDefaultValue = true)]
+        public bool VoidedCompletely { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VoidedOn
+        /// </summary>
+        [DataMember(Name = "voidedOn", EmitDefaultValue = false)]
+        public DateTime VoidedOn { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VoidedStacks
+        /// </summary>
+        [DataMember(Name = "voidedStacks", EmitDefaultValue = false)]
+        public List<string> VoidedStacks { get; set; }
 
         /// <summary>
         /// Gets or Sets WillRecur
@@ -420,6 +620,7 @@ namespace VRChat.API.Model
             sb.Append("  PurchaseFee: ").Append(PurchaseFee).Append("\n");
             sb.Append("  PurchaseId: ").Append(PurchaseId).Append("\n");
             sb.Append("  PurchaseLatest: ").Append(PurchaseLatest).Append("\n");
+            sb.Append("  PurchaseOriginalEndDate: ").Append(PurchaseOriginalEndDate).Append("\n");
             sb.Append("  PurchasePrice: ").Append(PurchasePrice).Append("\n");
             sb.Append("  PurchaseQuantity: ").Append(PurchaseQuantity).Append("\n");
             sb.Append("  PurchaseStartDate: ").Append(PurchaseStartDate).Append("\n");
@@ -430,10 +631,34 @@ namespace VRChat.API.Model
             sb.Append("  ReceiverDisplayName: ").Append(ReceiverDisplayName).Append("\n");
             sb.Append("  ReceiverId: ").Append(ReceiverId).Append("\n");
             sb.Append("  Recurrable: ").Append(Recurrable).Append("\n");
+            sb.Append("  RefundLedgerTransactionId: ").Append(RefundLedgerTransactionId).Append("\n");
+            sb.Append("  RefundReason: ").Append(RefundReason).Append("\n");
+            sb.Append("  RefundReasonType: ").Append(RefundReasonType).Append("\n");
+            sb.Append("  RefundStatus: ").Append(RefundStatus).Append("\n");
+            sb.Append("  RefundTokens: ").Append(RefundTokens).Append("\n");
+            sb.Append("  RefundType: ").Append(RefundType).Append("\n");
             sb.Append("  Refundable: ").Append(Refundable).Append("\n");
+            sb.Append("  Refunded: ").Append(Refunded).Append("\n");
+            sb.Append("  RefundedBy: ").Append(RefundedBy).Append("\n");
+            sb.Append("  RefundedOn: ").Append(RefundedOn).Append("\n");
+            sb.Append("  RefundedStacks: ").Append(RefundedStacks).Append("\n");
             sb.Append("  SellerDisplayName: ").Append(SellerDisplayName).Append("\n");
             sb.Append("  SellerId: ").Append(SellerId).Append("\n");
+            sb.Append("  StackDuration: ").Append(StackDuration).Append("\n");
+            sb.Append("  StackDurationType: ").Append(StackDurationType).Append("\n");
+            sb.Append("  StackPrice: ").Append(StackPrice).Append("\n");
+            sb.Append("  StackQuantity: ").Append(StackQuantity).Append("\n");
+            sb.Append("  StackQuantityConsumed: ").Append(StackQuantityConsumed).Append("\n");
+            sb.Append("  StackQuantityConsumedAtPurchase: ").Append(StackQuantityConsumedAtPurchase).Append("\n");
+            sb.Append("  StackQuantityUnconsumed: ").Append(StackQuantityUnconsumed).Append("\n");
+            sb.Append("  StackQuantityUnconsumedAtPurchase: ").Append(StackQuantityUnconsumedAtPurchase).Append("\n");
+            sb.Append("  StackQuantityVoided: ").Append(StackQuantityVoided).Append("\n");
             sb.Append("  Stackable: ").Append(Stackable).Append("\n");
+            sb.Append("  Voided: ").Append(Voided).Append("\n");
+            sb.Append("  VoidedBy: ").Append(VoidedBy).Append("\n");
+            sb.Append("  VoidedCompletely: ").Append(VoidedCompletely).Append("\n");
+            sb.Append("  VoidedOn: ").Append(VoidedOn).Append("\n");
+            sb.Append("  VoidedStacks: ").Append(VoidedStacks).Append("\n");
             sb.Append("  WillRecur: ").Append(WillRecur).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -589,6 +814,10 @@ namespace VRChat.API.Model
                     this.PurchaseLatest.Equals(input.PurchaseLatest)
                 ) && 
                 (
+                    this.PurchaseOriginalEndDate == input.PurchaseOriginalEndDate ||
+                    this.PurchaseOriginalEndDate.Equals(input.PurchaseOriginalEndDate)
+                ) && 
+                (
                     this.PurchasePrice == input.PurchasePrice ||
                     this.PurchasePrice.Equals(input.PurchasePrice)
                 ) && 
@@ -634,8 +863,55 @@ namespace VRChat.API.Model
                     this.Recurrable.Equals(input.Recurrable)
                 ) && 
                 (
+                    this.RefundLedgerTransactionId == input.RefundLedgerTransactionId ||
+                    this.RefundLedgerTransactionId.Equals(input.RefundLedgerTransactionId)
+                ) && 
+                (
+                    this.RefundReason == input.RefundReason ||
+                    (this.RefundReason != null &&
+                    this.RefundReason.Equals(input.RefundReason))
+                ) && 
+                (
+                    this.RefundReasonType == input.RefundReasonType ||
+                    (this.RefundReasonType != null &&
+                    this.RefundReasonType.Equals(input.RefundReasonType))
+                ) && 
+                (
+                    this.RefundStatus == input.RefundStatus ||
+                    (this.RefundStatus != null &&
+                    this.RefundStatus.Equals(input.RefundStatus))
+                ) && 
+                (
+                    this.RefundTokens == input.RefundTokens ||
+                    this.RefundTokens.Equals(input.RefundTokens)
+                ) && 
+                (
+                    this.RefundType == input.RefundType ||
+                    (this.RefundType != null &&
+                    this.RefundType.Equals(input.RefundType))
+                ) && 
+                (
                     this.Refundable == input.Refundable ||
                     this.Refundable.Equals(input.Refundable)
+                ) && 
+                (
+                    this.Refunded == input.Refunded ||
+                    this.Refunded.Equals(input.Refunded)
+                ) && 
+                (
+                    this.RefundedBy == input.RefundedBy ||
+                    (this.RefundedBy != null &&
+                    this.RefundedBy.Equals(input.RefundedBy))
+                ) && 
+                (
+                    this.RefundedOn == input.RefundedOn ||
+                    this.RefundedOn.Equals(input.RefundedOn)
+                ) && 
+                (
+                    this.RefundedStacks == input.RefundedStacks ||
+                    this.RefundedStacks != null &&
+                    input.RefundedStacks != null &&
+                    this.RefundedStacks.SequenceEqual(input.RefundedStacks)
                 ) && 
                 (
                     this.SellerDisplayName == input.SellerDisplayName ||
@@ -648,8 +924,68 @@ namespace VRChat.API.Model
                     this.SellerId.Equals(input.SellerId))
                 ) && 
                 (
+                    this.StackDuration == input.StackDuration ||
+                    this.StackDuration.Equals(input.StackDuration)
+                ) && 
+                (
+                    this.StackDurationType == input.StackDurationType ||
+                    (this.StackDurationType != null &&
+                    this.StackDurationType.Equals(input.StackDurationType))
+                ) && 
+                (
+                    this.StackPrice == input.StackPrice ||
+                    this.StackPrice.Equals(input.StackPrice)
+                ) && 
+                (
+                    this.StackQuantity == input.StackQuantity ||
+                    this.StackQuantity.Equals(input.StackQuantity)
+                ) && 
+                (
+                    this.StackQuantityConsumed == input.StackQuantityConsumed ||
+                    this.StackQuantityConsumed.Equals(input.StackQuantityConsumed)
+                ) && 
+                (
+                    this.StackQuantityConsumedAtPurchase == input.StackQuantityConsumedAtPurchase ||
+                    this.StackQuantityConsumedAtPurchase.Equals(input.StackQuantityConsumedAtPurchase)
+                ) && 
+                (
+                    this.StackQuantityUnconsumed == input.StackQuantityUnconsumed ||
+                    this.StackQuantityUnconsumed.Equals(input.StackQuantityUnconsumed)
+                ) && 
+                (
+                    this.StackQuantityUnconsumedAtPurchase == input.StackQuantityUnconsumedAtPurchase ||
+                    this.StackQuantityUnconsumedAtPurchase.Equals(input.StackQuantityUnconsumedAtPurchase)
+                ) && 
+                (
+                    this.StackQuantityVoided == input.StackQuantityVoided ||
+                    this.StackQuantityVoided.Equals(input.StackQuantityVoided)
+                ) && 
+                (
                     this.Stackable == input.Stackable ||
                     this.Stackable.Equals(input.Stackable)
+                ) && 
+                (
+                    this.Voided == input.Voided ||
+                    this.Voided.Equals(input.Voided)
+                ) && 
+                (
+                    this.VoidedBy == input.VoidedBy ||
+                    (this.VoidedBy != null &&
+                    this.VoidedBy.Equals(input.VoidedBy))
+                ) && 
+                (
+                    this.VoidedCompletely == input.VoidedCompletely ||
+                    this.VoidedCompletely.Equals(input.VoidedCompletely)
+                ) && 
+                (
+                    this.VoidedOn == input.VoidedOn ||
+                    this.VoidedOn.Equals(input.VoidedOn)
+                ) && 
+                (
+                    this.VoidedStacks == input.VoidedStacks ||
+                    this.VoidedStacks != null &&
+                    input.VoidedStacks != null &&
+                    this.VoidedStacks.SequenceEqual(input.VoidedStacks)
                 ) && 
                 (
                     this.WillRecur == input.WillRecur ||
@@ -731,6 +1067,7 @@ namespace VRChat.API.Model
                     hashCode = (hashCode * 59) + this.PurchaseId.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.PurchaseLatest.GetHashCode();
+                hashCode = (hashCode * 59) + this.PurchaseOriginalEndDate.GetHashCode();
                 hashCode = (hashCode * 59) + this.PurchasePrice.GetHashCode();
                 hashCode = (hashCode * 59) + this.PurchaseQuantity.GetHashCode();
                 if (this.PurchaseStartDate != null)
@@ -756,7 +1093,35 @@ namespace VRChat.API.Model
                     hashCode = (hashCode * 59) + this.ReceiverId.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Recurrable.GetHashCode();
+                hashCode = (hashCode * 59) + this.RefundLedgerTransactionId.GetHashCode();
+                if (this.RefundReason != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundReason.GetHashCode();
+                }
+                if (this.RefundReasonType != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundReasonType.GetHashCode();
+                }
+                if (this.RefundStatus != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundStatus.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.RefundTokens.GetHashCode();
+                if (this.RefundType != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundType.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.Refundable.GetHashCode();
+                hashCode = (hashCode * 59) + this.Refunded.GetHashCode();
+                if (this.RefundedBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundedBy.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.RefundedOn.GetHashCode();
+                if (this.RefundedStacks != null)
+                {
+                    hashCode = (hashCode * 59) + this.RefundedStacks.GetHashCode();
+                }
                 if (this.SellerDisplayName != null)
                 {
                     hashCode = (hashCode * 59) + this.SellerDisplayName.GetHashCode();
@@ -765,7 +1130,30 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.SellerId.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.StackDuration.GetHashCode();
+                if (this.StackDurationType != null)
+                {
+                    hashCode = (hashCode * 59) + this.StackDurationType.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.StackPrice.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantity.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantityConsumed.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantityConsumedAtPurchase.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantityUnconsumed.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantityUnconsumedAtPurchase.GetHashCode();
+                hashCode = (hashCode * 59) + this.StackQuantityVoided.GetHashCode();
                 hashCode = (hashCode * 59) + this.Stackable.GetHashCode();
+                hashCode = (hashCode * 59) + this.Voided.GetHashCode();
+                if (this.VoidedBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.VoidedBy.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.VoidedCompletely.GetHashCode();
+                hashCode = (hashCode * 59) + this.VoidedOn.GetHashCode();
+                if (this.VoidedStacks != null)
+                {
+                    hashCode = (hashCode * 59) + this.VoidedStacks.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.WillRecur.GetHashCode();
                 return hashCode;
             }

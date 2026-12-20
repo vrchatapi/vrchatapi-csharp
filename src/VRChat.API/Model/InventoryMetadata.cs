@@ -25,6 +25,12 @@ namespace VRChat.API.Model
     [DataContract(Name = "InventoryMetadata")]
     public partial class InventoryMetadata : IEquatable<InventoryMetadata>, IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets MaskTag
+        /// </summary>
+        [DataMember(Name = "maskTag", EmitDefaultValue = true)]
+        public ImageMask? MaskTag { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="InventoryMetadata" /> class.
         /// </summary>
@@ -41,7 +47,7 @@ namespace VRChat.API.Model
         /// <param name="propId">propId.</param>
         /// <param name="propKind">propKind.</param>
         /// <param name="viewfinderBundleId">viewfinderBundleId.</param>
-        public InventoryMetadata(bool animated = default, string animationStyle = default, string assetBundleId = default, List<InventoryAsset> assets = default, string fileId = default, string gradientEnd = default, string gradientStart = default, string imageUrl = default, List<string> inventoryItemsToInstantiate = default, string maskTag = default, string propId = default, int propKind = default, string viewfinderBundleId = default)
+        public InventoryMetadata(bool animated = default, string animationStyle = default, string assetBundleId = default, List<InventoryAsset> assets = default, string fileId = default, string gradientEnd = default, string gradientStart = default, string imageUrl = default, List<string> inventoryItemsToInstantiate = default, ImageMask? maskTag = default, string propId = default, int propKind = default, string viewfinderBundleId = default)
         {
             this.Animated = animated;
             this.AnimationStyle = animationStyle;
@@ -114,12 +120,6 @@ namespace VRChat.API.Model
         /// <value>Only in bundles</value>
         [DataMember(Name = "inventoryItemsToInstantiate", EmitDefaultValue = false)]
         public List<string> InventoryItemsToInstantiate { get; set; }
-
-        /// <summary>
-        /// Gets or Sets MaskTag
-        /// </summary>
-        [DataMember(Name = "maskTag", EmitDefaultValue = false)]
-        public string MaskTag { get; set; }
 
         /// <summary>
         /// Gets or Sets PropId
@@ -243,8 +243,7 @@ namespace VRChat.API.Model
                 ) && 
                 (
                     this.MaskTag == input.MaskTag ||
-                    (this.MaskTag != null &&
-                    this.MaskTag.Equals(input.MaskTag))
+                    this.MaskTag.Equals(input.MaskTag)
                 ) && 
                 (
                     this.PropId == input.PropId ||
@@ -304,10 +303,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.InventoryItemsToInstantiate.GetHashCode();
                 }
-                if (this.MaskTag != null)
-                {
-                    hashCode = (hashCode * 59) + this.MaskTag.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.MaskTag.GetHashCode();
                 if (this.PropId != null)
                 {
                     hashCode = (hashCode * 59) + this.PropId.GetHashCode();

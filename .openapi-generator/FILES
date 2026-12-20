@@ -69,6 +69,7 @@ src/VRChat.API/Model/Agreement.cs
 src/VRChat.API/Model/AgreementCode.cs
 src/VRChat.API/Model/AgreementRequest.cs
 src/VRChat.API/Model/AgreementStatus.cs
+src/VRChat.API/Model/AssignedPermissions.cs
 src/VRChat.API/Model/Avatar.cs
 src/VRChat.API/Model/AvatarList.cs
 src/VRChat.API/Model/AvatarModeration.cs
@@ -106,6 +107,7 @@ src/VRChat.API/Model/CalendarEventUserInterest.cs
 src/VRChat.API/Model/ChangeUserTagsRequest.cs
 src/VRChat.API/Model/ChangeWorldTagsRequest.cs
 src/VRChat.API/Model/CheckDeviceCodeRequest.cs
+src/VRChat.API/Model/CondensedPermissionsValue.cs
 src/VRChat.API/Model/ContentFilter.cs
 src/VRChat.API/Model/CosmeticItemType.cs
 src/VRChat.API/Model/CreateAvatarModerationRequest.cs
@@ -167,11 +169,13 @@ src/VRChat.API/Model/EconomyPayoutEligibility.cs
 src/VRChat.API/Model/EconomyPayoutList.cs
 src/VRChat.API/Model/EconomyPayoutStatus.cs
 src/VRChat.API/Model/EconomyStatus.cs
+src/VRChat.API/Model/EconomySubscription.cs
 src/VRChat.API/Model/EmojiID.cs
 src/VRChat.API/Model/EquipInventoryItemRequest.cs
 src/VRChat.API/Model/Error.cs
 src/VRChat.API/Model/Favorite.cs
 src/VRChat.API/Model/FavoriteGroup.cs
+src/VRChat.API/Model/FavoriteGroupAvatar.cs
 src/VRChat.API/Model/FavoriteGroupContents.cs
 src/VRChat.API/Model/FavoriteGroupContentsItem.cs
 src/VRChat.API/Model/FavoriteGroupContentsItemAvatar.cs
@@ -309,6 +313,7 @@ src/VRChat.API/Model/GroupSearchSort.cs
 src/VRChat.API/Model/GroupTransferable.cs
 src/VRChat.API/Model/GroupTransferableRequirements.cs
 src/VRChat.API/Model/GroupUserVisibility.cs
+src/VRChat.API/Model/HeldLicense.cs
 src/VRChat.API/Model/HypeTrain.cs
 src/VRChat.API/Model/HypeTrainLevel.cs
 src/VRChat.API/Model/ImageAnimationStyle.cs
@@ -580,6 +585,7 @@ src/VRChat.API/Model/TwoFactorAuthType.cs
 src/VRChat.API/Model/TwoFactorEmailCode.cs
 src/VRChat.API/Model/TwoFactorRecoveryCode.cs
 src/VRChat.API/Model/TwoFactorRecoveryCodes.cs
+src/VRChat.API/Model/UnavailableAvatar.cs
 src/VRChat.API/Model/UnavailableWorld.cs
 src/VRChat.API/Model/UnityPackage.cs
 src/VRChat.API/Model/UpdateAssetReviewNotesRequest.cs
@@ -693,6 +699,7 @@ src/VRChat.API/Model/WebsocketUserUpdateEncoded.cs
 src/VRChat.API/Model/WebsocketUserUpdateUser.cs
 src/VRChat.API/Model/World.cs
 src/VRChat.API/Model/WorldFavoriteList.cs
+src/VRChat.API/Model/WorldFeedback.cs
 src/VRChat.API/Model/WorldMetadata.cs
 src/VRChat.API/Model/WorldMetadataValue.cs
 src/VRChat.API/Model/WorldPublishStatus.cs

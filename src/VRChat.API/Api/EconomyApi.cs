@@ -348,8 +348,8 @@ namespace VRChat.API.Api
         /// <param name="subscriberId"></param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
-        /// <returns>List&lt;Object&gt;</returns>
-        List<Object> GetEconomySubscriptions(string subscriberId, int? n = default, int? offset = default);
+        /// <returns>List&lt;EconomySubscription&gt;</returns>
+        List<EconomySubscription> GetEconomySubscriptions(string subscriberId, int? n = default, int? offset = default);
 
         /// <summary>
         /// List Economy Subscriptions
@@ -361,8 +361,8 @@ namespace VRChat.API.Api
         /// <param name="subscriberId"></param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
-        /// <returns>ApiResponse of List&lt;Object&gt;</returns>
-        ApiResponse<List<Object>> GetEconomySubscriptionsWithHttpInfo(string subscriberId, int? n = default, int? offset = default);
+        /// <returns>ApiResponse of List&lt;EconomySubscription&gt;</returns>
+        ApiResponse<List<EconomySubscription>> GetEconomySubscriptionsWithHttpInfo(string subscriberId, int? n = default, int? offset = default);
         /// <summary>
         /// Get License Group
         /// </summary>
@@ -385,6 +385,43 @@ namespace VRChat.API.Api
         /// <returns>ApiResponse of LicenseGroup</returns>
         ApiResponse<LicenseGroup> GetLicenseGroupWithHttpInfo(string licenseGroupId);
         /// <summary>
+        /// Get Licenses
+        /// </summary>
+        /// <remarks>
+        /// Returns licenses by owner, holder, or what they are for.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <returns>List&lt;HeldLicense&gt;</returns>
+        List<HeldLicense> GetLicenses(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default);
+
+        /// <summary>
+        /// Get Licenses
+        /// </summary>
+        /// <remarks>
+        /// Returns licenses by owner, holder, or what they are for.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <returns>ApiResponse of List&lt;HeldLicense&gt;</returns>
+        ApiResponse<List<HeldLicense>> GetLicensesWithHttpInfo(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default);
+        /// <summary>
         /// Get Product Listing
         /// </summary>
         /// <remarks>
@@ -392,9 +429,11 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <returns>ProductListing</returns>
-        ProductListing GetProductListing(string productId, bool? hydrate = default);
+        ProductListing GetProductListing(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default);
 
         /// <summary>
         /// Get Product Listing
@@ -404,9 +443,11 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <returns>ApiResponse of ProductListing</returns>
-        ApiResponse<ProductListing> GetProductListingWithHttpInfo(string productId, bool? hydrate = default);
+        ApiResponse<ProductListing> GetProductListingWithHttpInfo(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default);
         /// <summary>
         /// Get Product Listing (alternate)
         /// </summary>
@@ -669,7 +710,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <returns>Store</returns>
         Store GetStore(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default);
 
@@ -683,7 +724,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <returns>ApiResponse of Store</returns>
         ApiResponse<Store> GetStoreWithHttpInfo(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default);
         /// <summary>
@@ -1287,8 +1328,8 @@ namespace VRChat.API.Api
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;Object&gt;</returns>
-        System.Threading.Tasks.Task<List<Object>> GetEconomySubscriptionsAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of List&lt;EconomySubscription&gt;</returns>
+        System.Threading.Tasks.Task<List<EconomySubscription>> GetEconomySubscriptionsAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Economy Subscriptions
@@ -1301,8 +1342,8 @@ namespace VRChat.API.Api
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;Object&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Object>>> GetEconomySubscriptionsWithHttpInfoAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (List&lt;EconomySubscription&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<EconomySubscription>>> GetEconomySubscriptionsWithHttpInfoAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get License Group
         /// </summary>
@@ -1327,6 +1368,45 @@ namespace VRChat.API.Api
         /// <returns>Task of ApiResponse (LicenseGroup)</returns>
         System.Threading.Tasks.Task<ApiResponse<LicenseGroup>> GetLicenseGroupWithHttpInfoAsync(string licenseGroupId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get Licenses
+        /// </summary>
+        /// <remarks>
+        /// Returns licenses by owner, holder, or what they are for.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;HeldLicense&gt;</returns>
+        System.Threading.Tasks.Task<List<HeldLicense>> GetLicensesAsync(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get Licenses
+        /// </summary>
+        /// <remarks>
+        /// Returns licenses by owner, holder, or what they are for.
+        /// </remarks>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;HeldLicense&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<HeldLicense>>> GetLicensesWithHttpInfoAsync(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get Product Listing
         /// </summary>
         /// <remarks>
@@ -1334,10 +1414,12 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ProductListing</returns>
-        System.Threading.Tasks.Task<ProductListing> GetProductListingAsync(string productId, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ProductListing> GetProductListingAsync(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Product Listing
@@ -1347,10 +1429,12 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ProductListing)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ProductListing>> GetProductListingWithHttpInfoAsync(string productId, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ProductListing>> GetProductListingWithHttpInfoAsync(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Product Listing (alternate)
         /// </summary>
@@ -1633,7 +1717,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Store</returns>
         System.Threading.Tasks.Task<Store> GetStoreAsync(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default, System.Threading.CancellationToken cancellationToken = default);
@@ -1648,7 +1732,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Store)</returns>
         System.Threading.Tasks.Task<ApiResponse<Store>> GetStoreWithHttpInfoAsync(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default, System.Threading.CancellationToken cancellationToken = default);
@@ -4302,10 +4386,10 @@ namespace VRChat.API.Api
         /// <param name="subscriberId"></param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
-        /// <returns>List&lt;Object&gt;</returns>
-        public List<Object> GetEconomySubscriptions(string subscriberId, int? n = default, int? offset = default)
+        /// <returns>List&lt;EconomySubscription&gt;</returns>
+        public List<EconomySubscription> GetEconomySubscriptions(string subscriberId, int? n = default, int? offset = default)
         {
-            VRChat.API.Client.ApiResponse<List<Object>> localVarResponse = GetEconomySubscriptionsWithHttpInfo(subscriberId, n, offset);
+            VRChat.API.Client.ApiResponse<List<EconomySubscription>> localVarResponse = GetEconomySubscriptionsWithHttpInfo(subscriberId, n, offset);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetEconomySubscriptions", localVarResponse);
@@ -4324,8 +4408,8 @@ namespace VRChat.API.Api
         /// <param name="subscriberId"></param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
-        /// <returns>ApiResponse of List&lt;Object&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<Object>> GetEconomySubscriptionsWithHttpInfo(string subscriberId, int? n = default, int? offset = default)
+        /// <returns>ApiResponse of List&lt;EconomySubscription&gt;</returns>
+        public VRChat.API.Client.ApiResponse<List<EconomySubscription>> GetEconomySubscriptionsWithHttpInfo(string subscriberId, int? n = default, int? offset = default)
         {
             // verify the required parameter 'subscriberId' is set
             if (subscriberId == null)
@@ -4367,13 +4451,13 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = this.Client.Get<List<Object>>("/economy/subscriptions", localVarRequestOptions, this.Configuration);
+                var localVarResponse = this.Client.Get<List<EconomySubscription>>("/economy/subscriptions", localVarRequestOptions, this.Configuration);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<List<Object>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<Object>), ex.Message);
+                return new VRChat.API.Client.ApiResponse<List<EconomySubscription>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<EconomySubscription>), ex.Message);
             }
         }
 
@@ -4385,10 +4469,10 @@ namespace VRChat.API.Api
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;Object&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Object>> GetEconomySubscriptionsAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of List&lt;EconomySubscription&gt;</returns>
+        public async System.Threading.Tasks.Task<List<EconomySubscription>> GetEconomySubscriptionsAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<Object>> localVarResponse = await GetEconomySubscriptionsWithHttpInfoAsync(subscriberId, n, offset, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<List<EconomySubscription>> localVarResponse = await GetEconomySubscriptionsWithHttpInfoAsync(subscriberId, n, offset, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetEconomySubscriptions", localVarResponse);
@@ -4408,8 +4492,8 @@ namespace VRChat.API.Api
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;Object&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Object>>> GetEconomySubscriptionsWithHttpInfoAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (List&lt;EconomySubscription&gt;)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<EconomySubscription>>> GetEconomySubscriptionsWithHttpInfoAsync(string subscriberId, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'subscriberId' is set
             if (subscriberId == null)
@@ -4453,13 +4537,13 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = await this.AsynchronousClient.GetAsync<List<Object>>("/economy/subscriptions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                var localVarResponse = await this.AsynchronousClient.GetAsync<List<EconomySubscription>>("/economy/subscriptions", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<List<Object>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<Object>), ex.Message);
+                return new VRChat.API.Client.ApiResponse<List<EconomySubscription>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<EconomySubscription>), ex.Message);
             }
         }
 
@@ -4608,15 +4692,257 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
+        /// Get Licenses Returns licenses by owner, holder, or what they are for.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <returns>List&lt;HeldLicense&gt;</returns>
+        public List<HeldLicense> GetLicenses(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default)
+        {
+            VRChat.API.Client.ApiResponse<List<HeldLicense>> localVarResponse = GetLicensesWithHttpInfo(forAction, forId, forType, isActive, licenseHolder, licenseHolderId, ownerId, n, offset);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLicenses", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Licenses Returns licenses by owner, holder, or what they are for.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <returns>ApiResponse of List&lt;HeldLicense&gt;</returns>
+        public VRChat.API.Client.ApiResponse<List<HeldLicense>> GetLicensesWithHttpInfo(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default)
+        {
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/plain"
+            };
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (forAction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forAction", forAction));
+            }
+            if (forId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forId", forId));
+            }
+            if (forType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forType", forType));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (licenseHolder != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "licenseHolder", licenseHolder));
+            }
+            if (licenseHolderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "licenseHolderId", licenseHolderId));
+            }
+            if (ownerId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "ownerId", ownerId));
+            }
+            if (n != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "n", n));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = this.Client.Get<List<HeldLicense>>("/licenses", localVarRequestOptions, this.Configuration);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<List<HeldLicense>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<HeldLicense>), ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get Licenses Returns licenses by owner, holder, or what they are for.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;HeldLicense&gt;</returns>
+        public async System.Threading.Tasks.Task<List<HeldLicense>> GetLicensesAsync(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            VRChat.API.Client.ApiResponse<List<HeldLicense>> localVarResponse = await GetLicensesWithHttpInfoAsync(forAction, forId, forType, isActive, licenseHolder, licenseHolderId, ownerId, n, offset, cancellationToken).ConfigureAwait(false);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLicenses", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Licenses Returns licenses by owner, holder, or what they are for.
+        /// </summary>
+        /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="forAction"> (optional)</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (optional)</param>
+        /// <param name="forType"> (optional)</param>
+        /// <param name="isActive"> (optional)</param>
+        /// <param name="licenseHolder">Set to &#x60;me&#x60; to list the current user&#39;s licenses. (optional)</param>
+        /// <param name="licenseHolderId"> (optional)</param>
+        /// <param name="ownerId"> (optional)</param>
+        /// <param name="n">The number of objects to return. (optional, default to 60)</param>
+        /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;HeldLicense&gt;)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<HeldLicense>>> GetLicensesWithHttpInfoAsync(LicenseAction? forAction = default, string? forId = default, LicenseType? forType = default, bool? isActive = default, string? licenseHolder = default, string? licenseHolderId = default, string? ownerId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "text/plain"
+            };
+
+
+            var localVarContentType = VRChat.API.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (forAction != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forAction", forAction));
+            }
+            if (forId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forId", forId));
+            }
+            if (forType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "forType", forType));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (licenseHolder != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "licenseHolder", licenseHolder));
+            }
+            if (licenseHolderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "licenseHolderId", licenseHolderId));
+            }
+            if (ownerId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "ownerId", ownerId));
+            }
+            if (n != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "n", n));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+
+            // authentication (authCookie) required
+            // cookie parameter support
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("auth")))
+            {
+                localVarRequestOptions.Cookies.Add(new Cookie("auth", this.Configuration.GetApiKeyWithPrefix("auth"), "/", "api.vrchat.cloud"));
+            }
+
+            // make the HTTP request
+            try
+            {
+                var localVarResponse = await this.AsynchronousClient.GetAsync<List<HeldLicense>>("/licenses", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                return localVarResponse;
+            }
+            catch (VRChat.API.Client.ApiException ex)
+            {
+                // Return response with error information instead of throwing
+                return new VRChat.API.Client.ApiResponse<List<HeldLicense>>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(List<HeldLicense>), ex.Message);
+            }
+        }
+
+        /// <summary>
         /// Get Product Listing Gets a product listing
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <returns>ProductListing</returns>
-        public ProductListing GetProductListing(string productId, bool? hydrate = default)
+        public ProductListing GetProductListing(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default)
         {
-            VRChat.API.Client.ApiResponse<ProductListing> localVarResponse = GetProductListingWithHttpInfo(productId, hydrate);
+            VRChat.API.Client.ApiResponse<ProductListing> localVarResponse = GetProductListingWithHttpInfo(productId, hydrateProducts, hydrateStores, hydrate);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetProductListing", localVarResponse);
@@ -4633,9 +4959,11 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <returns>ApiResponse of ProductListing</returns>
-        public VRChat.API.Client.ApiResponse<ProductListing> GetProductListingWithHttpInfo(string productId, bool? hydrate = default)
+        public VRChat.API.Client.ApiResponse<ProductListing> GetProductListingWithHttpInfo(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -4658,6 +4986,14 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", VRChat.API.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (hydrateProducts != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrateProducts", hydrateProducts));
+            }
+            if (hydrateStores != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrateStores", hydrateStores));
+            }
             if (hydrate != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrate", hydrate));
@@ -4688,12 +5024,14 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ProductListing</returns>
-        public async System.Threading.Tasks.Task<ProductListing> GetProductListingAsync(string productId, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ProductListing> GetProductListingAsync(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<ProductListing> localVarResponse = await GetProductListingWithHttpInfoAsync(productId, hydrate, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<ProductListing> localVarResponse = await GetProductListingWithHttpInfoAsync(productId, hydrateProducts, hydrateStores, hydrate, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetProductListing", localVarResponse);
@@ -4710,10 +5048,12 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId">Must be a valid product ID.</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
+        /// <param name="hydrateStores"> (optional)</param>
         /// <param name="hydrate">Populates some fields and changes types of others for certain objects. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ProductListing)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<ProductListing>> GetProductListingWithHttpInfoAsync(string productId, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<ProductListing>> GetProductListingWithHttpInfoAsync(string productId, bool? hydrateProducts = default, bool? hydrateStores = default, bool? hydrate = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -4738,6 +5078,14 @@ namespace VRChat.API.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", VRChat.API.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (hydrateProducts != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrateProducts", hydrateProducts));
+            }
+            if (hydrateStores != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrateStores", hydrateStores));
+            }
             if (hydrate != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "hydrate", hydrate));
@@ -6448,7 +6796,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <returns>Store</returns>
         public Store GetStore(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default)
         {
@@ -6471,7 +6819,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <returns>ApiResponse of Store</returns>
         public VRChat.API.Client.ApiResponse<Store> GetStoreWithHttpInfo(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default)
         {
@@ -6536,7 +6884,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Store</returns>
         public async System.Threading.Tasks.Task<Store> GetStoreAsync(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default, System.Threading.CancellationToken cancellationToken = default)
@@ -6560,7 +6908,7 @@ namespace VRChat.API.Api
         /// <param name="storeId"></param>
         /// <param name="hydrateContext"> (optional)</param>
         /// <param name="hydrateListings">Listings fields will be populated. (optional)</param>
-        /// <param name="hydrateProducts">Products fields will be populated. (optional)</param>
+        /// <param name="hydrateProducts">Include each listing&#39;s products in its &#x60;hydratedProducts&#x60;. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Store)</returns>
         public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<Store>> GetStoreWithHttpInfoAsync(string storeId, bool? hydrateContext = default, bool? hydrateListings = default, bool? hydrateProducts = default, System.Threading.CancellationToken cancellationToken = default)

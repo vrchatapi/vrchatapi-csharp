@@ -34,7 +34,7 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="InventoryItem" /> class.
         /// </summary>
         /// <param name="acquisition">acquisition.</param>
-        /// <param name="attribution">An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance..</param>
+        /// <param name="attribution">attribution.</param>
         /// <param name="collections">collections (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="defaultAttributes">defaultAttributes (required).</param>
@@ -51,6 +51,7 @@ namespace VRChat.API.Model
         /// <param name="itemType">itemType (required) (default to &quot;bundle&quot;).</param>
         /// <param name="itemTypeLabel">itemTypeLabel (required).</param>
         /// <param name="lastEquipped">lastEquipped.</param>
+        /// <param name="lastEquippedAt">lastEquippedAt.</param>
         /// <param name="metadata">metadata (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="quantifiable">quantifiable (required).</param>
@@ -61,7 +62,7 @@ namespace VRChat.API.Model
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="userAttributes">userAttributes (required).</param>
         /// <param name="validateUserAttributes">validateUserAttributes (required).</param>
-        public InventoryItem(string acquisition = default, Object attribution = default, List<string> collections = default, DateTime createdAt = default, Dictionary<string, InventoryDefaultAttributesValue> defaultAttributes = default, string description = default, string equipSlot = @"", List<string> equipSlots = default, DateTime? expiryDate = default, List<string> flags = default, string holderId = default, string id = default, string imageUrl = default, bool isArchived = default, bool isSeen = default, string itemType = @"bundle", string itemTypeLabel = default, Dictionary<string, Object> lastEquipped = default, InventoryMetadata metadata = default, string name = default, bool quantifiable = default, List<string> tags = default, string templateId = default, DateTime templateCreatedAt = default, DateTime templateUpdatedAt = default, DateTime updatedAt = default, InventoryUserAttributes userAttributes = default, bool validateUserAttributes = default)
+        public InventoryItem(string acquisition = default, GlobalInventoryItemAttribution attribution = default, List<string> collections = default, DateTime createdAt = default, Dictionary<string, InventoryDefaultAttributesValue> defaultAttributes = default, string description = default, string equipSlot = @"", List<string> equipSlots = default, DateTime? expiryDate = default, List<string> flags = default, string holderId = default, string id = default, string imageUrl = default, bool isArchived = default, bool isSeen = default, string itemType = @"bundle", string itemTypeLabel = default, Dictionary<string, Object> lastEquipped = default, DateTime? lastEquippedAt = default, InventoryMetadata metadata = default, string name = default, bool quantifiable = default, List<string> tags = default, string templateId = default, DateTime templateCreatedAt = default, DateTime templateUpdatedAt = default, DateTime updatedAt = default, InventoryUserAttributes userAttributes = default, bool validateUserAttributes = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Collections = collections;
@@ -106,6 +107,7 @@ namespace VRChat.API.Model
             this.EquipSlots = equipSlots;
             this.ExpiryDate = expiryDate;
             this.LastEquipped = lastEquipped;
+            this.LastEquippedAt = lastEquippedAt;
         }
 
         /// <summary>
@@ -115,11 +117,10 @@ namespace VRChat.API.Model
         public string Acquisition { get; set; }
 
         /// <summary>
-        /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.
+        /// Gets or Sets Attribution
         /// </summary>
-        /// <value>An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the &#x60;working-copy&#x60; link in &#x60;info.x-links&#x60;, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as &#x60;info.x-agents&#x60; asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  &#x60;info.description&#x60; has the rest of the project&#39;s guidance.</value>
         [DataMember(Name = "attribution", EmitDefaultValue = true)]
-        public Object Attribution { get; set; }
+        public GlobalInventoryItemAttribution Attribution { get; set; }
 
         /// <summary>
         /// Gets or Sets Collections
@@ -219,6 +220,12 @@ namespace VRChat.API.Model
         public Dictionary<string, Object> LastEquipped { get; set; }
 
         /// <summary>
+        /// Gets or Sets LastEquippedAt
+        /// </summary>
+        [DataMember(Name = "last_equipped_at", EmitDefaultValue = true)]
+        public DateTime? LastEquippedAt { get; set; }
+
+        /// <summary>
         /// Gets or Sets Metadata
         /// </summary>
         [DataMember(Name = "metadata", IsRequired = true, EmitDefaultValue = true)]
@@ -304,6 +311,7 @@ namespace VRChat.API.Model
             sb.Append("  ItemType: ").Append(ItemType).Append("\n");
             sb.Append("  ItemTypeLabel: ").Append(ItemTypeLabel).Append("\n");
             sb.Append("  LastEquipped: ").Append(LastEquipped).Append("\n");
+            sb.Append("  LastEquippedAt: ").Append(LastEquippedAt).Append("\n");
             sb.Append("  Metadata: ").Append(Metadata).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Quantifiable: ").Append(Quantifiable).Append("\n");
@@ -442,6 +450,11 @@ namespace VRChat.API.Model
                     this.LastEquipped.SequenceEqual(input.LastEquipped)
                 ) && 
                 (
+                    this.LastEquippedAt == input.LastEquippedAt ||
+                    (this.LastEquippedAt != null &&
+                    this.LastEquippedAt.Equals(input.LastEquippedAt))
+                ) && 
+                (
                     this.Metadata == input.Metadata ||
                     (this.Metadata != null &&
                     this.Metadata.Equals(input.Metadata))
@@ -560,6 +573,10 @@ namespace VRChat.API.Model
                 if (this.LastEquipped != null)
                 {
                     hashCode = (hashCode * 59) + this.LastEquipped.GetHashCode();
+                }
+                if (this.LastEquippedAt != null)
+                {
+                    hashCode = (hashCode * 59) + this.LastEquippedAt.GetHashCode();
                 }
                 if (this.Metadata != null)
                 {

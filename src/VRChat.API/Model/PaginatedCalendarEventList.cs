@@ -29,11 +29,13 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="PaginatedCalendarEventList" /> class.
         /// </summary>
         /// <param name="hasNext">Whether there are more results after this page..</param>
+        /// <param name="nextCursor">The cursor for the next page..</param>
         /// <param name="results">results.</param>
         /// <param name="totalCount">The total number of results that the query would return if there were no pagination..</param>
-        public PaginatedCalendarEventList(bool hasNext = default, List<CalendarEvent> results = default, int totalCount = default)
+        public PaginatedCalendarEventList(bool hasNext = default, string nextCursor = default, List<CalendarEvent> results = default, int totalCount = default)
         {
             this.HasNext = hasNext;
+            this.NextCursor = nextCursor;
             this.Results = results;
             this.TotalCount = totalCount;
         }
@@ -44,6 +46,13 @@ namespace VRChat.API.Model
         /// <value>Whether there are more results after this page.</value>
         [DataMember(Name = "hasNext", EmitDefaultValue = true)]
         public bool HasNext { get; set; }
+
+        /// <summary>
+        /// The cursor for the next page.
+        /// </summary>
+        /// <value>The cursor for the next page.</value>
+        [DataMember(Name = "nextCursor", EmitDefaultValue = false)]
+        public string NextCursor { get; set; }
 
         /// <summary>
         /// Gets or Sets Results
@@ -67,6 +76,7 @@ namespace VRChat.API.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PaginatedCalendarEventList {\n");
             sb.Append("  HasNext: ").Append(HasNext).Append("\n");
+            sb.Append("  NextCursor: ").Append(NextCursor).Append("\n");
             sb.Append("  Results: ").Append(Results).Append("\n");
             sb.Append("  TotalCount: ").Append(TotalCount).Append("\n");
             sb.Append("}\n");
@@ -109,6 +119,11 @@ namespace VRChat.API.Model
                     this.HasNext.Equals(input.HasNext)
                 ) && 
                 (
+                    this.NextCursor == input.NextCursor ||
+                    (this.NextCursor != null &&
+                    this.NextCursor.Equals(input.NextCursor))
+                ) && 
+                (
                     this.Results == input.Results ||
                     this.Results != null &&
                     input.Results != null &&
@@ -130,6 +145,10 @@ namespace VRChat.API.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + this.HasNext.GetHashCode();
+                if (this.NextCursor != null)
+                {
+                    hashCode = (hashCode * 59) + this.NextCursor.GetHashCode();
+                }
                 if (this.Results != null)
                 {
                     hashCode = (hashCode * 59) + this.Results.GetHashCode();

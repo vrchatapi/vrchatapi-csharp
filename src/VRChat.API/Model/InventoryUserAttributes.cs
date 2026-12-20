@@ -28,31 +28,51 @@ namespace VRChat.API.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InventoryUserAttributes" /> class.
         /// </summary>
-        /// <param name="primaryColor">primaryColor.</param>
-        /// <param name="secondaryColor">secondaryColor.</param>
-        /// <param name="trailColor">trailColor.</param>
-        public InventoryUserAttributes(string primaryColor = default, string secondaryColor = default, string trailColor = default)
+        /// <param name="companionOffset">companionOffset.</param>
+        /// <param name="primary">Six hexadecimal digits after a &#x60;#&#x60;..</param>
+        /// <param name="primaryColor">Six hexadecimal digits after a &#x60;#&#x60;..</param>
+        /// <param name="secondaryColor">Six hexadecimal digits after a &#x60;#&#x60;..</param>
+        /// <param name="trailColor">Six hexadecimal digits after a &#x60;#&#x60;..</param>
+        public InventoryUserAttributes(string companionOffset = default, string primary = default, string primaryColor = default, string secondaryColor = default, string trailColor = default)
         {
+            this.CompanionOffset = companionOffset;
+            this.Primary = primary;
             this.PrimaryColor = primaryColor;
             this.SecondaryColor = secondaryColor;
             this.TrailColor = trailColor;
         }
 
         /// <summary>
-        /// Gets or Sets PrimaryColor
+        /// Gets or Sets CompanionOffset
         /// </summary>
+        [DataMember(Name = "companionOffset", EmitDefaultValue = false)]
+        public string CompanionOffset { get; set; }
+
+        /// <summary>
+        /// Six hexadecimal digits after a &#x60;#&#x60;.
+        /// </summary>
+        /// <value>Six hexadecimal digits after a &#x60;#&#x60;.</value>
+        [DataMember(Name = "primary", EmitDefaultValue = false)]
+        public string Primary { get; set; }
+
+        /// <summary>
+        /// Six hexadecimal digits after a &#x60;#&#x60;.
+        /// </summary>
+        /// <value>Six hexadecimal digits after a &#x60;#&#x60;.</value>
         [DataMember(Name = "primaryColor", EmitDefaultValue = false)]
         public string PrimaryColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets SecondaryColor
+        /// Six hexadecimal digits after a &#x60;#&#x60;.
         /// </summary>
+        /// <value>Six hexadecimal digits after a &#x60;#&#x60;.</value>
         [DataMember(Name = "secondaryColor", EmitDefaultValue = false)]
         public string SecondaryColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets TrailColor
+        /// Six hexadecimal digits after a &#x60;#&#x60;.
         /// </summary>
+        /// <value>Six hexadecimal digits after a &#x60;#&#x60;.</value>
         [DataMember(Name = "trailColor", EmitDefaultValue = false)]
         public string TrailColor { get; set; }
 
@@ -64,6 +84,8 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class InventoryUserAttributes {\n");
+            sb.Append("  CompanionOffset: ").Append(CompanionOffset).Append("\n");
+            sb.Append("  Primary: ").Append(Primary).Append("\n");
             sb.Append("  PrimaryColor: ").Append(PrimaryColor).Append("\n");
             sb.Append("  SecondaryColor: ").Append(SecondaryColor).Append("\n");
             sb.Append("  TrailColor: ").Append(TrailColor).Append("\n");
@@ -103,6 +125,16 @@ namespace VRChat.API.Model
             }
             return 
                 (
+                    this.CompanionOffset == input.CompanionOffset ||
+                    (this.CompanionOffset != null &&
+                    this.CompanionOffset.Equals(input.CompanionOffset))
+                ) && 
+                (
+                    this.Primary == input.Primary ||
+                    (this.Primary != null &&
+                    this.Primary.Equals(input.Primary))
+                ) && 
+                (
                     this.PrimaryColor == input.PrimaryColor ||
                     (this.PrimaryColor != null &&
                     this.PrimaryColor.Equals(input.PrimaryColor))
@@ -128,6 +160,14 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.CompanionOffset != null)
+                {
+                    hashCode = (hashCode * 59) + this.CompanionOffset.GetHashCode();
+                }
+                if (this.Primary != null)
+                {
+                    hashCode = (hashCode * 59) + this.Primary.GetHashCode();
+                }
                 if (this.PrimaryColor != null)
                 {
                     hashCode = (hashCode * 59) + this.PrimaryColor.GetHashCode();
@@ -151,6 +191,42 @@ namespace VRChat.API.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            if (this.Primary != null) {
+                // Primary (string) pattern
+                Regex regexPrimary = new Regex(@"^#[0-9A-Fa-f]{6}$", RegexOptions.CultureInvariant);
+                if (!regexPrimary.Match(this.Primary).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Primary, must match a pattern of " + regexPrimary, new [] { "Primary" });
+                }
+            }
+
+            if (this.PrimaryColor != null) {
+                // PrimaryColor (string) pattern
+                Regex regexPrimaryColor = new Regex(@"^#[0-9A-Fa-f]{6}$", RegexOptions.CultureInvariant);
+                if (!regexPrimaryColor.Match(this.PrimaryColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PrimaryColor, must match a pattern of " + regexPrimaryColor, new [] { "PrimaryColor" });
+                }
+            }
+
+            if (this.SecondaryColor != null) {
+                // SecondaryColor (string) pattern
+                Regex regexSecondaryColor = new Regex(@"^#[0-9A-Fa-f]{6}$", RegexOptions.CultureInvariant);
+                if (!regexSecondaryColor.Match(this.SecondaryColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondaryColor, must match a pattern of " + regexSecondaryColor, new [] { "SecondaryColor" });
+                }
+            }
+
+            if (this.TrailColor != null) {
+                // TrailColor (string) pattern
+                Regex regexTrailColor = new Regex(@"^#[0-9A-Fa-f]{6}$", RegexOptions.CultureInvariant);
+                if (!regexTrailColor.Match(this.TrailColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TrailColor, must match a pattern of " + regexTrailColor, new [] { "TrailColor" });
+                }
+            }
+
             yield break;
         }
     }

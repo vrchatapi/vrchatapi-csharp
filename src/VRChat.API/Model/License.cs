@@ -46,7 +46,7 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="License" /> class.
         /// </summary>
         /// <param name="forAction">forAction (required).</param>
-        /// <param name="forId">Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the &#x60;forType&#x60; field. (required).</param>
+        /// <param name="forId">The ID of what the license is for, of the type given by &#x60;forType&#x60;. (required).</param>
         /// <param name="forName">forName (required).</param>
         /// <param name="forType">forType (required).</param>
         public License(LicenseAction forAction = default, string forId = default, string forName = default, LicenseType forType = default)
@@ -60,9 +60,9 @@ namespace VRChat.API.Model
         }
 
         /// <summary>
-        /// Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the &#x60;forType&#x60; field.
+        /// The ID of what the license is for, of the type given by &#x60;forType&#x60;.
         /// </summary>
-        /// <value>Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the &#x60;forType&#x60; field.</value>
+        /// <value>The ID of what the license is for, of the type given by &#x60;forType&#x60;.</value>
         [DataMember(Name = "forId", IsRequired = true, EmitDefaultValue = true)]
         public string ForId { get; set; }
 

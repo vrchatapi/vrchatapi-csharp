@@ -20,7 +20,7 @@ using OpenAPIDateConverter = VRChat.API.Client.OpenAPIDateConverter;
 namespace VRChat.API.Model
 {
     /// <summary>
-    /// Stands in for a world the API will not describe. &#x60;name&#x60; and &#x60;authorName&#x60; are &#x60;???&#x60;, &#x60;imageUrl&#x60; is empty, and the counts are &#x60;0&#x60;.
+    /// A world that is no longer available.
     /// </summary>
     [DataContract(Name = "UnavailableWorld")]
     public partial class UnavailableWorld : IEquatable<UnavailableWorld>, IValidatableObject

@@ -28,15 +28,39 @@ namespace VRChat.API.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ProductPurchaseContext" /> class.
         /// </summary>
+        /// <param name="groupIcon">groupIcon.</param>
+        /// <param name="groupId">groupId.</param>
+        /// <param name="groupName">groupName.</param>
         /// <param name="locationType">locationType.</param>
         /// <param name="worldId">WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user..</param>
         /// <param name="worldName">worldName.</param>
-        public ProductPurchaseContext(string locationType = default, string worldId = default, string worldName = default)
+        public ProductPurchaseContext(string groupIcon = default, string groupId = default, string groupName = default, string locationType = default, string worldId = default, string worldName = default)
         {
+            this.GroupIcon = groupIcon;
+            this.GroupId = groupId;
+            this.GroupName = groupName;
             this.LocationType = locationType;
             this.WorldId = worldId;
             this.WorldName = worldName;
         }
+
+        /// <summary>
+        /// Gets or Sets GroupIcon
+        /// </summary>
+        [DataMember(Name = "groupIcon", EmitDefaultValue = false)]
+        public string GroupIcon { get; set; }
+
+        /// <summary>
+        /// Gets or Sets GroupId
+        /// </summary>
+        [DataMember(Name = "groupId", EmitDefaultValue = false)]
+        public string GroupId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets GroupName
+        /// </summary>
+        [DataMember(Name = "groupName", EmitDefaultValue = false)]
+        public string GroupName { get; set; }
 
         /// <summary>
         /// Gets or Sets LocationType
@@ -65,6 +89,9 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ProductPurchaseContext {\n");
+            sb.Append("  GroupIcon: ").Append(GroupIcon).Append("\n");
+            sb.Append("  GroupId: ").Append(GroupId).Append("\n");
+            sb.Append("  GroupName: ").Append(GroupName).Append("\n");
             sb.Append("  LocationType: ").Append(LocationType).Append("\n");
             sb.Append("  WorldId: ").Append(WorldId).Append("\n");
             sb.Append("  WorldName: ").Append(WorldName).Append("\n");
@@ -104,6 +131,21 @@ namespace VRChat.API.Model
             }
             return 
                 (
+                    this.GroupIcon == input.GroupIcon ||
+                    (this.GroupIcon != null &&
+                    this.GroupIcon.Equals(input.GroupIcon))
+                ) && 
+                (
+                    this.GroupId == input.GroupId ||
+                    (this.GroupId != null &&
+                    this.GroupId.Equals(input.GroupId))
+                ) && 
+                (
+                    this.GroupName == input.GroupName ||
+                    (this.GroupName != null &&
+                    this.GroupName.Equals(input.GroupName))
+                ) && 
+                (
                     this.LocationType == input.LocationType ||
                     (this.LocationType != null &&
                     this.LocationType.Equals(input.LocationType))
@@ -129,6 +171,18 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.GroupIcon != null)
+                {
+                    hashCode = (hashCode * 59) + this.GroupIcon.GetHashCode();
+                }
+                if (this.GroupId != null)
+                {
+                    hashCode = (hashCode * 59) + this.GroupId.GetHashCode();
+                }
+                if (this.GroupName != null)
+                {
+                    hashCode = (hashCode * 59) + this.GroupName.GetHashCode();
+                }
                 if (this.LocationType != null)
                 {
                     hashCode = (hashCode * 59) + this.LocationType.GetHashCode();

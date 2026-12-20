@@ -325,12 +325,13 @@ namespace VRChat.API.Api
         /// Returns a list of files
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>List&lt;File&gt;</returns>
-        List<File> GetFiles(string? tag = default, string? userId = default, int? n = default, int? offset = default);
+        List<File> GetFiles(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default);
 
         /// <summary>
         /// List Files
@@ -339,12 +340,13 @@ namespace VRChat.API.Api
         /// Returns a list of files
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>ApiResponse of List&lt;File&gt;</returns>
-        ApiResponse<List<File>> GetFilesWithHttpInfo(string? tag = default, string? userId = default, int? n = default, int? offset = default);
+        ApiResponse<List<File>> GetFilesWithHttpInfo(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default);
         /// <summary>
         /// Set Group Gallery File Order
         /// </summary>
@@ -853,13 +855,14 @@ namespace VRChat.API.Api
         /// Returns a list of files
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;File&gt;</returns>
-        System.Threading.Tasks.Task<List<File>> GetFilesAsync(string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<File>> GetFilesAsync(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List Files
@@ -868,13 +871,14 @@ namespace VRChat.API.Api
         /// Returns a list of files
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;File&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<File>>> GetFilesWithHttpInfoAsync(string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<File>>> GetFilesWithHttpInfoAsync(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Set Group Gallery File Order
         /// </summary>
@@ -3223,14 +3227,15 @@ namespace VRChat.API.Api
         /// List Files Returns a list of files
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>List&lt;File&gt;</returns>
-        public List<File> GetFiles(string? tag = default, string? userId = default, int? n = default, int? offset = default)
+        public List<File> GetFiles(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default)
         {
-            VRChat.API.Client.ApiResponse<List<File>> localVarResponse = GetFilesWithHttpInfo(tag, userId, n, offset);
+            VRChat.API.Client.ApiResponse<List<File>> localVarResponse = GetFilesWithHttpInfo(galleryId, tag, userId, n, offset);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetFiles", localVarResponse);
@@ -3246,12 +3251,13 @@ namespace VRChat.API.Api
         /// List Files Returns a list of files
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <returns>ApiResponse of List&lt;File&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<File>> GetFilesWithHttpInfo(string? tag = default, string? userId = default, int? n = default, int? offset = default)
+        public VRChat.API.Client.ApiResponse<List<File>> GetFilesWithHttpInfo(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default)
         {
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
 
@@ -3269,6 +3275,10 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (galleryId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "galleryId", galleryId));
+            }
             if (tag != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));
@@ -3310,15 +3320,16 @@ namespace VRChat.API.Api
         /// List Files Returns a list of files
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;File&gt;</returns>
-        public async System.Threading.Tasks.Task<List<File>> GetFilesAsync(string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<File>> GetFilesAsync(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<File>> localVarResponse = await GetFilesWithHttpInfoAsync(tag, userId, n, offset, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<List<File>> localVarResponse = await GetFilesWithHttpInfoAsync(galleryId, tag, userId, n, offset, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetFiles", localVarResponse);
@@ -3334,13 +3345,14 @@ namespace VRChat.API.Api
         /// List Files Returns a list of files
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="galleryId">The avatar whose gallery to list. Required when &#x60;tag&#x60; is &#x60;avatargallery&#x60;. (optional)</param>
         /// <param name="tag">Tag, for example \&quot;icon\&quot; or \&quot;gallery\&quot;, not included by default. (optional)</param>
         /// <param name="userId">UserID, will always generate a 500 permission error. (optional) (deprecated)</param>
         /// <param name="n">The number of objects to return. (optional, default to 60)</param>
         /// <param name="offset">A zero-based offset from the default object sorting from where search results start. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;File&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<File>>> GetFilesWithHttpInfoAsync(string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<File>>> GetFilesWithHttpInfoAsync(string? galleryId = default, string? tag = default, string? userId = default, int? n = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
@@ -3360,6 +3372,10 @@ namespace VRChat.API.Api
             var localVarAccept = VRChat.API.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (galleryId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "galleryId", galleryId));
+            }
             if (tag != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));

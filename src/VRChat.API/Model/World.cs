@@ -62,6 +62,7 @@ namespace VRChat.API.Model
         /// <param name="varNamespace">varNamespace.</param>
         /// <param name="occupants">Will always be &#x60;0&#x60; when unauthenticated. (default to 0).</param>
         /// <param name="organization">organization (required) (default to &quot;vrchat&quot;).</param>
+        /// <param name="pendingUpload">pendingUpload.</param>
         /// <param name="popularity">popularity (required) (default to 0).</param>
         /// <param name="previewYoutubeId">previewYoutubeId.</param>
         /// <param name="privateOccupants">Will always be &#x60;0&#x60; when unauthenticated. (default to 0).</param>
@@ -80,7 +81,7 @@ namespace VRChat.API.Model
         /// <param name="urlList">urlList.</param>
         /// <param name="varVersion">varVersion (required) (default to 0).</param>
         /// <param name="visits">visits (required) (default to 0).</param>
-        public World(string aiDisclosure = default, string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, Dictionary<string, string> instanceNames = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
+        public World(string aiDisclosure = default, string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, Dictionary<string, string> instanceNames = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", bool pendingUpload = default, int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AiDisclosure = aiDisclosure;
@@ -128,6 +129,7 @@ namespace VRChat.API.Model
             this.IsHypeTrainEligible = isHypeTrainEligible;
             this.Namespace = varNamespace;
             this.Occupants = occupants;
+            this.PendingUpload = pendingUpload;
             this.PreviewYoutubeId = previewYoutubeId;
             this.PrivateOccupants = privateOccupants;
             this.PublicOccupants = publicOccupants;
@@ -283,6 +285,12 @@ namespace VRChat.API.Model
         public string Organization { get; set; }
 
         /// <summary>
+        /// Gets or Sets PendingUpload
+        /// </summary>
+        [DataMember(Name = "pendingUpload", EmitDefaultValue = true)]
+        public bool PendingUpload { get; set; }
+
+        /// <summary>
         /// Gets or Sets Popularity
         /// </summary>
         [DataMember(Name = "popularity", IsRequired = true, EmitDefaultValue = true)]
@@ -418,6 +426,7 @@ namespace VRChat.API.Model
             sb.Append("  Namespace: ").Append(Namespace).Append("\n");
             sb.Append("  Occupants: ").Append(Occupants).Append("\n");
             sb.Append("  Organization: ").Append(Organization).Append("\n");
+            sb.Append("  PendingUpload: ").Append(PendingUpload).Append("\n");
             sb.Append("  Popularity: ").Append(Popularity).Append("\n");
             sb.Append("  PreviewYoutubeId: ").Append(PreviewYoutubeId).Append("\n");
             sb.Append("  PrivateOccupants: ").Append(PrivateOccupants).Append("\n");
@@ -580,6 +589,10 @@ namespace VRChat.API.Model
                     this.Organization == input.Organization ||
                     (this.Organization != null &&
                     this.Organization.Equals(input.Organization))
+                ) && 
+                (
+                    this.PendingUpload == input.PendingUpload ||
+                    this.PendingUpload.Equals(input.PendingUpload)
                 ) && 
                 (
                     this.Popularity == input.Popularity ||
@@ -748,6 +761,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.Organization.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.PendingUpload.GetHashCode();
                 hashCode = (hashCode * 59) + this.Popularity.GetHashCode();
                 if (this.PreviewYoutubeId != null)
                 {

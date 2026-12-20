@@ -42,9 +42,10 @@ namespace VRChat.API.Model
         /// <param name="displayName">displayName (required).</param>
         /// <param name="id">id (required).</param>
         /// <param name="imageId">imageId.</param>
+        /// <param name="itemType">itemType (default to &quot;bundle&quot;).</param>
         /// <param name="licenseId">licenseId.</param>
         /// <param name="productType">productType (required).</param>
-        public ProductPurchaseProduct(string displayName = default, string id = default, string imageId = default, string licenseId = default, ProductType productType = default)
+        public ProductPurchaseProduct(string displayName = default, string id = default, string imageId = default, string itemType = @"bundle", string licenseId = default, ProductType productType = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.DisplayName = displayName;
@@ -52,6 +53,8 @@ namespace VRChat.API.Model
             this.Id = id;
             this.ProductType = productType;
             this.ImageId = imageId;
+            // use default value if no "itemType" provided
+            this.ItemType = itemType ?? @"bundle";
             this.LicenseId = licenseId;
         }
 
@@ -74,6 +77,12 @@ namespace VRChat.API.Model
         public string ImageId { get; set; }
 
         /// <summary>
+        /// Gets or Sets ItemType
+        /// </summary>
+        [DataMember(Name = "itemType", EmitDefaultValue = false)]
+        public string ItemType { get; set; }
+
+        /// <summary>
         /// Gets or Sets LicenseId
         /// </summary>
         [DataMember(Name = "licenseId", EmitDefaultValue = true)]
@@ -90,6 +99,7 @@ namespace VRChat.API.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  ImageId: ").Append(ImageId).Append("\n");
+            sb.Append("  ItemType: ").Append(ItemType).Append("\n");
             sb.Append("  LicenseId: ").Append(LicenseId).Append("\n");
             sb.Append("  ProductType: ").Append(ProductType).Append("\n");
             sb.Append("}\n");
@@ -143,6 +153,11 @@ namespace VRChat.API.Model
                     this.ImageId.Equals(input.ImageId))
                 ) && 
                 (
+                    this.ItemType == input.ItemType ||
+                    (this.ItemType != null &&
+                    this.ItemType.Equals(input.ItemType))
+                ) && 
+                (
                     this.LicenseId == input.LicenseId ||
                     (this.LicenseId != null &&
                     this.LicenseId.Equals(input.LicenseId))
@@ -173,6 +188,10 @@ namespace VRChat.API.Model
                 if (this.ImageId != null)
                 {
                     hashCode = (hashCode * 59) + this.ImageId.GetHashCode();
+                }
+                if (this.ItemType != null)
+                {
+                    hashCode = (hashCode * 59) + this.ItemType.GetHashCode();
                 }
                 if (this.LicenseId != null)
                 {
