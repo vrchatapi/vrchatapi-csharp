@@ -25,6 +25,12 @@ namespace VRChat.API.Model
     [DataContract(Name = "Jam")]
     public partial class Jam : IEquatable<Jam>, IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets State
+        /// </summary>
+        [DataMember(Name = "state", IsRequired = true, EmitDefaultValue = true)]
+        public JamState State { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Jam" /> class.
         /// </summary>
@@ -38,14 +44,14 @@ namespace VRChat.API.Model
         /// <param name="id">id (required).</param>
         /// <param name="isVisible">isVisible (required).</param>
         /// <param name="moreInfo">moreInfo (required).</param>
-        /// <param name="state">One of: - submissions_open - closed (required).</param>
+        /// <param name="state">state (required).</param>
         /// <param name="stateChangeDates">stateChangeDates (required).</param>
         /// <param name="submissionContentGateDate">submissionContentGateDate (required).</param>
         /// <param name="submissionContentGated">submissionContentGated (required).</param>
         /// <param name="title">title (required).</param>
         /// <param name="type">type (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public Jam(DateTime createdAt = default, string description = default, string id = default, bool isVisible = default, string moreInfo = default, string state = default, JamStateChangeDates stateChangeDates = default, DateTime? submissionContentGateDate = default, bool submissionContentGated = default, string title = default, string type = default, DateTime updatedAt = default)
+        public Jam(DateTime createdAt = default, string description = default, string id = default, bool isVisible = default, string moreInfo = default, JamState state = default, JamStateChangeDates stateChangeDates = default, DateTime? submissionContentGateDate = default, bool submissionContentGated = default, string title = default, string type = default, DateTime updatedAt = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.Description = description;
@@ -54,7 +60,6 @@ namespace VRChat.API.Model
             this.IsVisible = isVisible;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.MoreInfo = moreInfo;
-            // Allow null values for required properties to handle unexpected API responses gracefully
             this.State = state;
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.StateChangeDates = stateChangeDates;
@@ -98,13 +103,6 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "moreInfo", IsRequired = true, EmitDefaultValue = true)]
         public string MoreInfo { get; set; }
-
-        /// <summary>
-        /// One of: - submissions_open - closed
-        /// </summary>
-        /// <value>One of: - submissions_open - closed</value>
-        [DataMember(Name = "state", IsRequired = true, EmitDefaultValue = true)]
-        public string State { get; set; }
 
         /// <summary>
         /// Gets or Sets StateChangeDates
@@ -222,8 +220,7 @@ namespace VRChat.API.Model
                 ) && 
                 (
                     this.State == input.State ||
-                    (this.State != null &&
-                    this.State.Equals(input.State))
+                    this.State.Equals(input.State)
                 ) && 
                 (
                     this.StateChangeDates == input.StateChangeDates ||
@@ -278,10 +275,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.MoreInfo.GetHashCode();
                 }
-                if (this.State != null)
-                {
-                    hashCode = (hashCode * 59) + this.State.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.State.GetHashCode();
                 if (this.StateChangeDates != null)
                 {
                     hashCode = (hashCode * 59) + this.StateChangeDates.GetHashCode();
@@ -321,12 +315,6 @@ namespace VRChat.API.Model
             if (this.MoreInfo != null && this.MoreInfo.Length < 1)
             {
                 yield return new ValidationResult("Invalid value for MoreInfo, length must be greater than 1.", new [] { "MoreInfo" });
-            }
-
-            // State (string) minLength
-            if (this.State != null && this.State.Length < 1)
-            {
-                yield return new ValidationResult("Invalid value for State, length must be greater than 1.", new [] { "State" });
             }
 
             // Title (string) minLength

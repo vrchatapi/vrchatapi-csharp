@@ -380,6 +380,7 @@ src/VRChat.API/Model/InstanceDiscoveryCapacityLimit.cs
 src/VRChat.API/Model/InstanceDiscoveryMode.cs
 src/VRChat.API/Model/InstanceDiscoveryPlatform.cs
 src/VRChat.API/Model/InstanceDiscoveryWorldPool.cs
+src/VRChat.API/Model/InstanceFriendOccupant.cs
 src/VRChat.API/Model/InstanceHypeTrain.cs
 src/VRChat.API/Model/InstanceOptions.cs
 src/VRChat.API/Model/InstancePlatforms.cs
@@ -407,6 +408,7 @@ src/VRChat.API/Model/InviteMessageType.cs
 src/VRChat.API/Model/InviteRequest.cs
 src/VRChat.API/Model/InviteResponse.cs
 src/VRChat.API/Model/Jam.cs
+src/VRChat.API/Model/JamState.cs
 src/VRChat.API/Model/JamStateChangeDates.cs
 src/VRChat.API/Model/JamSubmission.cs
 src/VRChat.API/Model/JoinGroupRequest.cs

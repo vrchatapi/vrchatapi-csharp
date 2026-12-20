@@ -34,12 +34,14 @@ namespace VRChat.API.Model
         /// Initializes a new instance of the <see cref="PastDisplayName" /> class.
         /// </summary>
         /// <param name="displayName">displayName (required).</param>
+        /// <param name="overrideCooldown">overrideCooldown (required).</param>
         /// <param name="reverted">reverted (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public PastDisplayName(string displayName = default, bool reverted = default, DateTime updatedAt = default)
+        public PastDisplayName(string displayName = default, bool overrideCooldown = default, bool reverted = default, DateTime updatedAt = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.DisplayName = displayName;
+            this.OverrideCooldown = overrideCooldown;
             this.Reverted = reverted;
             this.UpdatedAt = updatedAt;
         }
@@ -49,6 +51,12 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "displayName", IsRequired = true, EmitDefaultValue = true)]
         public string DisplayName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OverrideCooldown
+        /// </summary>
+        [DataMember(Name = "overrideCooldown", IsRequired = true, EmitDefaultValue = true)]
+        public bool OverrideCooldown { get; set; }
 
         /// <summary>
         /// Gets or Sets Reverted
@@ -71,6 +79,7 @@ namespace VRChat.API.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PastDisplayName {\n");
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
+            sb.Append("  OverrideCooldown: ").Append(OverrideCooldown).Append("\n");
             sb.Append("  Reverted: ").Append(Reverted).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("}\n");
@@ -114,6 +123,10 @@ namespace VRChat.API.Model
                     this.DisplayName.Equals(input.DisplayName))
                 ) && 
                 (
+                    this.OverrideCooldown == input.OverrideCooldown ||
+                    this.OverrideCooldown.Equals(input.OverrideCooldown)
+                ) && 
+                (
                     this.Reverted == input.Reverted ||
                     this.Reverted.Equals(input.Reverted)
                 ) && 
@@ -136,6 +149,7 @@ namespace VRChat.API.Model
                 {
                     hashCode = (hashCode * 59) + this.DisplayName.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.OverrideCooldown.GetHashCode();
                 hashCode = (hashCode * 59) + this.Reverted.GetHashCode();
                 hashCode = (hashCode * 59) + this.UpdatedAt.GetHashCode();
                 return hashCode;

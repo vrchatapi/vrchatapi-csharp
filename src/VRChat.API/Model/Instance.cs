@@ -74,6 +74,8 @@ namespace VRChat.API.Model
         /// <param name="displayName">displayName.</param>
         /// <param name="displayVibeId">displayVibeId.</param>
         /// <param name="dominantLanguage">Empty while the instance has no users..</param>
+        /// <param name="friendIcons">The &#x60;iconUrl&#x60; of each entry in &#x60;friendOccupants&#x60;, in the same order..</param>
+        /// <param name="friendOccupants">friendOccupants.</param>
         /// <param name="friends">A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed..</param>
         /// <param name="full">full (required) (default to false).</param>
         /// <param name="gameServerVersion">gameServerVersion.</param>
@@ -115,7 +117,7 @@ namespace VRChat.API.Model
         /// <param name="vibeIds">vibeIds.</param>
         /// <param name="world">world (required).</param>
         /// <param name="worldId">WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user. (required).</param>
-        public Instance(string accessType = default, bool active = true, bool? ageGate = default, string calendarEntryId = default, bool canRequestInvite = true, int capacity = default, string categoryId = default, string clientNumber = default, DateTime? closedAt = default, InstanceContentSettings contentSettings = default, List<string> creationLanguages = default, string creatorId = default, string description = default, List<string> disabledPropAbilities = default, string displayName = default, string displayVibeId = default, string dominantLanguage = default, string friends = default, bool full = false, int? gameServerVersion = default, GroupAccessType? groupAccessType = default, bool? hardClose = default, bool hasCapacityForYou = default, string hidden = default, InstanceHypeTrain hypeTrain = default, string id = default, string instanceId = default, bool? instancePersistenceEnabled = default, Dictionary<string, Object> languageRatio = default, List<string> languages = default, List<string> languagesIso639 = default, string location = default, string minimumAvatarPerformance = default, int nUsers = default, string name = default, string nonce = default, string ownerId = default, bool permanent = false, Region photonRegion = default, InstancePlatforms platforms = default, bool? playerPersistenceEnabled = default, string varPrivate = default, bool queueEnabled = default, int queueSize = default, int recommendedCapacity = default, InstanceRegion region = default, bool roleRestricted = default, string secureName = default, string shortName = default, bool strict = default, List<string> tags = default, InstanceType type = default, int userCount = default, List<string> userIcons = default, List<LimitedUserInstance> users = default, List<string> vibeIds = default, World world = default, string worldId = default)
+        public Instance(string accessType = default, bool active = true, bool? ageGate = default, string calendarEntryId = default, bool canRequestInvite = true, int capacity = default, string categoryId = default, string clientNumber = default, DateTime? closedAt = default, InstanceContentSettings contentSettings = default, List<string> creationLanguages = default, string creatorId = default, string description = default, List<string> disabledPropAbilities = default, string displayName = default, string displayVibeId = default, string dominantLanguage = default, List<string> friendIcons = default, List<InstanceFriendOccupant> friendOccupants = default, string friends = default, bool full = false, int? gameServerVersion = default, GroupAccessType? groupAccessType = default, bool? hardClose = default, bool hasCapacityForYou = default, string hidden = default, InstanceHypeTrain hypeTrain = default, string id = default, string instanceId = default, bool? instancePersistenceEnabled = default, Dictionary<string, Object> languageRatio = default, List<string> languages = default, List<string> languagesIso639 = default, string location = default, string minimumAvatarPerformance = default, int nUsers = default, string name = default, string nonce = default, string ownerId = default, bool permanent = false, Region photonRegion = default, InstancePlatforms platforms = default, bool? playerPersistenceEnabled = default, string varPrivate = default, bool queueEnabled = default, int queueSize = default, int recommendedCapacity = default, InstanceRegion region = default, bool roleRestricted = default, string secureName = default, string shortName = default, bool strict = default, List<string> tags = default, InstanceType type = default, int userCount = default, List<string> userIcons = default, List<LimitedUserInstance> users = default, List<string> vibeIds = default, World world = default, string worldId = default)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AccessType = accessType;
@@ -165,6 +167,8 @@ namespace VRChat.API.Model
             this.DisplayName = displayName;
             this.DisplayVibeId = displayVibeId;
             this.DominantLanguage = dominantLanguage;
+            this.FriendIcons = friendIcons;
+            this.FriendOccupants = friendOccupants;
             this.Friends = friends;
             this.GameServerVersion = gameServerVersion;
             this.GroupAccessType = groupAccessType;
@@ -295,6 +299,19 @@ namespace VRChat.API.Model
         /// <value>Empty while the instance has no users.</value>
         [DataMember(Name = "dominantLanguage", EmitDefaultValue = true)]
         public string DominantLanguage { get; set; }
+
+        /// <summary>
+        /// The &#x60;iconUrl&#x60; of each entry in &#x60;friendOccupants&#x60;, in the same order.
+        /// </summary>
+        /// <value>The &#x60;iconUrl&#x60; of each entry in &#x60;friendOccupants&#x60;, in the same order.</value>
+        [DataMember(Name = "friendIcons", EmitDefaultValue = false)]
+        public List<string> FriendIcons { get; set; }
+
+        /// <summary>
+        /// Gets or Sets FriendOccupants
+        /// </summary>
+        [DataMember(Name = "friendOccupants", EmitDefaultValue = false)]
+        public List<InstanceFriendOccupant> FriendOccupants { get; set; }
 
         /// <summary>
         /// A users unique ID, usually in the form of &#x60;usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469&#x60;. Legacy players can have old IDs in the form of &#x60;8JoV9XEdpo&#x60;. The ID can never be changed.
@@ -554,6 +571,8 @@ namespace VRChat.API.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  DisplayVibeId: ").Append(DisplayVibeId).Append("\n");
             sb.Append("  DominantLanguage: ").Append(DominantLanguage).Append("\n");
+            sb.Append("  FriendIcons: ").Append(FriendIcons).Append("\n");
+            sb.Append("  FriendOccupants: ").Append(FriendOccupants).Append("\n");
             sb.Append("  Friends: ").Append(Friends).Append("\n");
             sb.Append("  Full: ").Append(Full).Append("\n");
             sb.Append("  GameServerVersion: ").Append(GameServerVersion).Append("\n");
@@ -713,6 +732,18 @@ namespace VRChat.API.Model
                     this.DominantLanguage == input.DominantLanguage ||
                     (this.DominantLanguage != null &&
                     this.DominantLanguage.Equals(input.DominantLanguage))
+                ) && 
+                (
+                    this.FriendIcons == input.FriendIcons ||
+                    this.FriendIcons != null &&
+                    input.FriendIcons != null &&
+                    this.FriendIcons.SequenceEqual(input.FriendIcons)
+                ) && 
+                (
+                    this.FriendOccupants == input.FriendOccupants ||
+                    this.FriendOccupants != null &&
+                    input.FriendOccupants != null &&
+                    this.FriendOccupants.SequenceEqual(input.FriendOccupants)
                 ) && 
                 (
                     this.Friends == input.Friends ||
@@ -981,6 +1012,14 @@ namespace VRChat.API.Model
                 if (this.DominantLanguage != null)
                 {
                     hashCode = (hashCode * 59) + this.DominantLanguage.GetHashCode();
+                }
+                if (this.FriendIcons != null)
+                {
+                    hashCode = (hashCode * 59) + this.FriendIcons.GetHashCode();
+                }
+                if (this.FriendOccupants != null)
+                {
+                    hashCode = (hashCode * 59) + this.FriendOccupants.GetHashCode();
                 }
                 if (this.Friends != null)
                 {

@@ -96,8 +96,9 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <returns>List&lt;Jam&gt;</returns>
-        List<Jam> GetJams(string? type = default);
+        List<Jam> GetJams(string? type = default, List<JamState>? states = default);
 
         /// <summary>
         /// Show jams list
@@ -107,8 +108,9 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <returns>ApiResponse of List&lt;Jam&gt;</returns>
-        ApiResponse<List<Jam>> GetJamsWithHttpInfo(string? type = default);
+        ApiResponse<List<Jam>> GetJamsWithHttpInfo(string? type = default, List<JamState>? states = default);
         /// <summary>
         /// Submit Jam Content
         /// </summary>
@@ -224,9 +226,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Jam&gt;</returns>
-        System.Threading.Tasks.Task<List<Jam>> GetJamsAsync(string? type = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<Jam>> GetJamsAsync(string? type = default, List<JamState>? states = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Show jams list
@@ -236,9 +239,10 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Jam&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Jam>>> GetJamsWithHttpInfoAsync(string? type = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<Jam>>> GetJamsWithHttpInfoAsync(string? type = default, List<JamState>? states = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Submit Jam Content
         /// </summary>
@@ -952,10 +956,11 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <returns>List&lt;Jam&gt;</returns>
-        public List<Jam> GetJams(string? type = default)
+        public List<Jam> GetJams(string? type = default, List<JamState>? states = default)
         {
-            VRChat.API.Client.ApiResponse<List<Jam>> localVarResponse = GetJamsWithHttpInfo(type);
+            VRChat.API.Client.ApiResponse<List<Jam>> localVarResponse = GetJamsWithHttpInfo(type, states);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetJams", localVarResponse);
@@ -972,8 +977,9 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <returns>ApiResponse of List&lt;Jam&gt;</returns>
-        public VRChat.API.Client.ApiResponse<List<Jam>> GetJamsWithHttpInfo(string? type = default)
+        public VRChat.API.Client.ApiResponse<List<Jam>> GetJamsWithHttpInfo(string? type = default, List<JamState>? states = default)
         {
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
 
@@ -994,6 +1000,10 @@ namespace VRChat.API.Api
             if (type != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            }
+            if (states != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "states", states));
             }
 
             // authentication (authCookie) required
@@ -1021,11 +1031,12 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Jam&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Jam>> GetJamsAsync(string? type = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<Jam>> GetJamsAsync(string? type = default, List<JamState>? states = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<List<Jam>> localVarResponse = await GetJamsWithHttpInfoAsync(type, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<List<Jam>> localVarResponse = await GetJamsWithHttpInfoAsync(type, states, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetJams", localVarResponse);
@@ -1042,9 +1053,10 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="type">Only show jams of this type (&#x60;avatar&#x60; or &#x60;world&#x60;). (optional)</param>
+        /// <param name="states">Only show jams in one of these states. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Jam&gt;)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Jam>>> GetJamsWithHttpInfoAsync(string? type = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<List<Jam>>> GetJamsWithHttpInfoAsync(string? type = default, List<JamState>? states = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             VRChat.API.Client.RequestOptions localVarRequestOptions = new VRChat.API.Client.RequestOptions();
@@ -1067,6 +1079,10 @@ namespace VRChat.API.Api
             if (type != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            }
+            if (states != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("multi", "states", states));
             }
 
             // authentication (authCookie) required

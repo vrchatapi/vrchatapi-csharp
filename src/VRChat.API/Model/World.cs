@@ -53,6 +53,7 @@ namespace VRChat.API.Model
         /// <param name="heat">heat (required) (default to 0).</param>
         /// <param name="id">WorldID be \&quot;offline\&quot; on User profiles if you are not friends with that user. (required).</param>
         /// <param name="imageUrl">imageUrl (required).</param>
+        /// <param name="instanceNames">The display name of each instance, keyed by instance ID..</param>
         /// <param name="instances">Will always be an empty list when unauthenticated..</param>
         /// <param name="isHypeTrainEligible">isHypeTrainEligible.</param>
         /// <param name="labsPublicationDate">labsPublicationDate (required).</param>
@@ -79,7 +80,7 @@ namespace VRChat.API.Model
         /// <param name="urlList">urlList.</param>
         /// <param name="varVersion">varVersion (required) (default to 0).</param>
         /// <param name="visits">visits (required) (default to 0).</param>
-        public World(string aiDisclosure = default, string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
+        public World(string aiDisclosure = default, string authorIconUrl = default, string authorId = default, string authorName = default, int capacity = default, DateTime createdAt = default, InstanceContentSettings defaultContentSettings = default, string description = default, List<string> disabledPropAbilities = default, int favorites = 0, bool featured = false, int heat = 0, string id = default, string imageUrl = default, Dictionary<string, string> instanceNames = default, List<List<Object>> instances = default, bool isHypeTrainEligible = default, string labsPublicationDate = default, DateTime majorUpdatedAt = default, string name = default, string varNamespace = default, int occupants = 0, string organization = @"vrchat", int popularity = 0, string previewYoutubeId = default, int privateOccupants = 0, int publicOccupants = 0, string publicationDate = default, int recommendedCapacity = default, ReleaseStatus releaseStatus = default, List<WorldSlimInstance> slimInstances = default, string storeId = default, List<string> supportedPlatforms = default, List<string> tags = default, string thumbnailImageUrl = default, List<string> udonProducts = default, List<UnityPackage> unityPackages = default, DateTime updatedAt = default, List<string> urlList = default, int varVersion = 0, int visits = 0)
         {
             // Allow null values for required properties to handle unexpected API responses gracefully
             this.AiDisclosure = aiDisclosure;
@@ -122,6 +123,7 @@ namespace VRChat.API.Model
             this.DefaultContentSettings = defaultContentSettings;
             this.DisabledPropAbilities = disabledPropAbilities;
             this.Favorites = favorites;
+            this.InstanceNames = instanceNames;
             this.Instances = instances;
             this.IsHypeTrainEligible = isHypeTrainEligible;
             this.Namespace = varNamespace;
@@ -222,6 +224,13 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "imageUrl", IsRequired = true, EmitDefaultValue = true)]
         public string ImageUrl { get; set; }
+
+        /// <summary>
+        /// The display name of each instance, keyed by instance ID.
+        /// </summary>
+        /// <value>The display name of each instance, keyed by instance ID.</value>
+        [DataMember(Name = "instanceNames", EmitDefaultValue = false)]
+        public Dictionary<string, string> InstanceNames { get; set; }
 
         /// <summary>
         /// Will always be an empty list when unauthenticated.
@@ -400,6 +409,7 @@ namespace VRChat.API.Model
             sb.Append("  Heat: ").Append(Heat).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  ImageUrl: ").Append(ImageUrl).Append("\n");
+            sb.Append("  InstanceNames: ").Append(InstanceNames).Append("\n");
             sb.Append("  Instances: ").Append(Instances).Append("\n");
             sb.Append("  IsHypeTrainEligible: ").Append(IsHypeTrainEligible).Append("\n");
             sb.Append("  LabsPublicationDate: ").Append(LabsPublicationDate).Append("\n");
@@ -526,6 +536,12 @@ namespace VRChat.API.Model
                     this.ImageUrl == input.ImageUrl ||
                     (this.ImageUrl != null &&
                     this.ImageUrl.Equals(input.ImageUrl))
+                ) && 
+                (
+                    this.InstanceNames == input.InstanceNames ||
+                    this.InstanceNames != null &&
+                    input.InstanceNames != null &&
+                    this.InstanceNames.SequenceEqual(input.InstanceNames)
                 ) && 
                 (
                     this.Instances == input.Instances ||
@@ -704,6 +720,10 @@ namespace VRChat.API.Model
                 if (this.ImageUrl != null)
                 {
                     hashCode = (hashCode * 59) + this.ImageUrl.GetHashCode();
+                }
+                if (this.InstanceNames != null)
+                {
+                    hashCode = (hashCode * 59) + this.InstanceNames.GetHashCode();
                 }
                 if (this.Instances != null)
                 {
