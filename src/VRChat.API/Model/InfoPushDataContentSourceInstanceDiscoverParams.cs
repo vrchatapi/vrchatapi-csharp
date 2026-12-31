@@ -50,6 +50,7 @@ namespace VRChat.API.Model
         /// <param name="boost">boost.</param>
         /// <param name="capacityLimit">capacityLimit.</param>
         /// <param name="groupHosted">groupHosted.</param>
+        /// <param name="groupId">groupId.</param>
         /// <param name="maxOccupants">maxOccupants.</param>
         /// <param name="minOccupants">minOccupants.</param>
         /// <param name="minSpotsLeft">minSpotsLeft.</param>
@@ -59,12 +60,13 @@ namespace VRChat.API.Model
         /// <param name="notWorldTag">notWorldTag.</param>
         /// <param name="worldId">worldId.</param>
         /// <param name="worldPool">worldPool.</param>
-        public InfoPushDataContentSourceInstanceDiscoverParams(List<string> anyWorldTag = default, List<InstanceDiscoveryBoost> boost = default, InstanceDiscoveryCapacityLimit? capacityLimit = default, bool groupHosted = default, int maxOccupants = default, int minOccupants = default, int minSpotsLeft = default, Object minSpread = default, InstanceDiscoveryMode? mode = default, int n = default, List<string> notWorldTag = default, List<string> worldId = default, InstanceDiscoveryWorldPool? worldPool = default)
+        public InfoPushDataContentSourceInstanceDiscoverParams(List<string> anyWorldTag = default, List<InstanceDiscoveryBoost> boost = default, InstanceDiscoveryCapacityLimit? capacityLimit = default, bool groupHosted = default, List<string> groupId = default, int maxOccupants = default, int minOccupants = default, int minSpotsLeft = default, Object minSpread = default, InstanceDiscoveryMode? mode = default, int n = default, List<string> notWorldTag = default, List<string> worldId = default, InstanceDiscoveryWorldPool? worldPool = default)
         {
             this.AnyWorldTag = anyWorldTag;
             this.Boost = boost;
             this.CapacityLimit = capacityLimit;
             this.GroupHosted = groupHosted;
+            this.GroupId = groupId;
             this.MaxOccupants = maxOccupants;
             this.MinOccupants = minOccupants;
             this.MinSpotsLeft = minSpotsLeft;
@@ -93,6 +95,12 @@ namespace VRChat.API.Model
         /// </summary>
         [DataMember(Name = "groupHosted", EmitDefaultValue = true)]
         public bool GroupHosted { get; set; }
+
+        /// <summary>
+        /// Gets or Sets GroupId
+        /// </summary>
+        [DataMember(Name = "groupId", EmitDefaultValue = false)]
+        public List<string> GroupId { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxOccupants
@@ -149,6 +157,7 @@ namespace VRChat.API.Model
             sb.Append("  Boost: ").Append(Boost).Append("\n");
             sb.Append("  CapacityLimit: ").Append(CapacityLimit).Append("\n");
             sb.Append("  GroupHosted: ").Append(GroupHosted).Append("\n");
+            sb.Append("  GroupId: ").Append(GroupId).Append("\n");
             sb.Append("  MaxOccupants: ").Append(MaxOccupants).Append("\n");
             sb.Append("  MinOccupants: ").Append(MinOccupants).Append("\n");
             sb.Append("  MinSpotsLeft: ").Append(MinSpotsLeft).Append("\n");
@@ -214,6 +223,12 @@ namespace VRChat.API.Model
                     this.GroupHosted.Equals(input.GroupHosted)
                 ) && 
                 (
+                    this.GroupId == input.GroupId ||
+                    this.GroupId != null &&
+                    input.GroupId != null &&
+                    this.GroupId.SequenceEqual(input.GroupId)
+                ) && 
+                (
                     this.MaxOccupants == input.MaxOccupants ||
                     this.MaxOccupants.Equals(input.MaxOccupants)
                 ) && 
@@ -275,6 +290,10 @@ namespace VRChat.API.Model
                 }
                 hashCode = (hashCode * 59) + this.CapacityLimit.GetHashCode();
                 hashCode = (hashCode * 59) + this.GroupHosted.GetHashCode();
+                if (this.GroupId != null)
+                {
+                    hashCode = (hashCode * 59) + this.GroupId.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.MaxOccupants.GetHashCode();
                 hashCode = (hashCode * 59) + this.MinOccupants.GetHashCode();
                 hashCode = (hashCode * 59) + this.MinSpotsLeft.GetHashCode();
