@@ -34,6 +34,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateGroupRequest" /> class.
         /// </summary>
+        /// <param name="allowGroupJoinPrompt">allowGroupJoinPrompt.</param>
         /// <param name="bannerId">bannerId.</param>
         /// <param name="description">description.</param>
         /// <param name="iconId">iconId.</param>
@@ -45,8 +46,9 @@ namespace VRChat.API.Model
         /// <param name="rules">rules.</param>
         /// <param name="shortCode">shortCode.</param>
         /// <param name="tags">tags.</param>
-        public UpdateGroupRequest(string bannerId = default, string description = default, string iconId = default, GroupJoinState? joinState = default, List<string> languages = default, List<string> links = default, string name = default, string nameplateId = default, string rules = default, string shortCode = default, List<string> tags = default)
+        public UpdateGroupRequest(bool allowGroupJoinPrompt = default, string bannerId = default, string description = default, string iconId = default, GroupJoinState? joinState = default, List<string> languages = default, List<string> links = default, string name = default, string nameplateId = default, string rules = default, string shortCode = default, List<string> tags = default)
         {
+            this.AllowGroupJoinPrompt = allowGroupJoinPrompt;
             this.BannerId = bannerId;
             this.Description = description;
             this.IconId = iconId;
@@ -59,6 +61,12 @@ namespace VRChat.API.Model
             this.ShortCode = shortCode;
             this.Tags = tags;
         }
+
+        /// <summary>
+        /// Gets or Sets AllowGroupJoinPrompt
+        /// </summary>
+        [DataMember(Name = "allowGroupJoinPrompt", EmitDefaultValue = true)]
+        public bool AllowGroupJoinPrompt { get; set; }
 
         /// <summary>
         /// Gets or Sets BannerId
@@ -129,6 +137,7 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateGroupRequest {\n");
+            sb.Append("  AllowGroupJoinPrompt: ").Append(AllowGroupJoinPrompt).Append("\n");
             sb.Append("  BannerId: ").Append(BannerId).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  IconId: ").Append(IconId).Append("\n");
@@ -175,6 +184,10 @@ namespace VRChat.API.Model
                 return false;
             }
             return 
+                (
+                    this.AllowGroupJoinPrompt == input.AllowGroupJoinPrompt ||
+                    this.AllowGroupJoinPrompt.Equals(input.AllowGroupJoinPrompt)
+                ) && 
                 (
                     this.BannerId == input.BannerId ||
                     (this.BannerId != null &&
@@ -243,6 +256,7 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                hashCode = (hashCode * 59) + this.AllowGroupJoinPrompt.GetHashCode();
                 if (this.BannerId != null)
                 {
                     hashCode = (hashCode * 59) + this.BannerId.GetHashCode();

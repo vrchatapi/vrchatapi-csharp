@@ -25,9 +25,16 @@ namespace VRChat.API.Model
     [DataContract(Name = "UpdateCalendarEventRequest")]
     public partial class UpdateCalendarEventRequest : IEquatable<UpdateCalendarEventRequest>, IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets AccessType
+        /// </summary>
+        [DataMember(Name = "accessType", EmitDefaultValue = false)]
+        public CalendarEventAccess? AccessType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateCalendarEventRequest" /> class.
         /// </summary>
+        /// <param name="accessType">accessType.</param>
         /// <param name="category">category.</param>
         /// <param name="closeInstanceAfterEndMinutes">closeInstanceAfterEndMinutes.</param>
         /// <param name="description">description.</param>
@@ -47,8 +54,9 @@ namespace VRChat.API.Model
         /// <param name="tags">tags.</param>
         /// <param name="title">Event title.</param>
         /// <param name="usesInstanceOverflow">usesInstanceOverflow.</param>
-        public UpdateCalendarEventRequest(string category = default, int closeInstanceAfterEndMinutes = default, string description = default, DateTime endsAt = default, bool featured = default, int guestEarlyJoinMinutes = default, int hostEarlyJoinMinutes = default, string imageId = default, bool isDraft = default, List<string> languages = default, string parentId = default, List<string> platforms = default, CalendarEventRecurrence recurrence = default, List<string> roleIds = default, bool sendCreationNotification = false, DateTime startsAt = default, List<string> tags = default, string title = default, bool usesInstanceOverflow = default)
+        public UpdateCalendarEventRequest(CalendarEventAccess? accessType = default, string category = default, int closeInstanceAfterEndMinutes = default, string description = default, DateTime endsAt = default, bool featured = default, int guestEarlyJoinMinutes = default, int hostEarlyJoinMinutes = default, string imageId = default, bool isDraft = default, List<string> languages = default, string parentId = default, List<string> platforms = default, CalendarEventRecurrence recurrence = default, List<string> roleIds = default, bool sendCreationNotification = false, DateTime startsAt = default, List<string> tags = default, string title = default, bool usesInstanceOverflow = default)
         {
+            this.AccessType = accessType;
             this.Category = category;
             this.CloseInstanceAfterEndMinutes = closeInstanceAfterEndMinutes;
             this.Description = description;
@@ -196,6 +204,7 @@ namespace VRChat.API.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateCalendarEventRequest {\n");
+            sb.Append("  AccessType: ").Append(AccessType).Append("\n");
             sb.Append("  Category: ").Append(Category).Append("\n");
             sb.Append("  CloseInstanceAfterEndMinutes: ").Append(CloseInstanceAfterEndMinutes).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
@@ -250,6 +259,10 @@ namespace VRChat.API.Model
                 return false;
             }
             return 
+                (
+                    this.AccessType == input.AccessType ||
+                    this.AccessType.Equals(input.AccessType)
+                ) && 
                 (
                     this.Category == input.Category ||
                     (this.Category != null &&
@@ -351,6 +364,7 @@ namespace VRChat.API.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                hashCode = (hashCode * 59) + this.AccessType.GetHashCode();
                 if (this.Category != null)
                 {
                     hashCode = (hashCode * 59) + this.Category.GetHashCode();

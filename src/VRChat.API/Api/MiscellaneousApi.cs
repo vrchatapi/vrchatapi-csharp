@@ -218,8 +218,9 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <returns>InfoPushContent</returns>
-        InfoPushContent GetInfoPushContent(string entryId, int? n = default, string? nextCursor = default);
+        InfoPushContent GetInfoPushContent(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default);
 
         /// <summary>
         /// Get Content Shelf Results
@@ -231,8 +232,9 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <returns>ApiResponse of InfoPushContent</returns>
-        ApiResponse<InfoPushContent> GetInfoPushContentWithHttpInfo(string entryId, int? n = default, string? nextCursor = default);
+        ApiResponse<InfoPushContent> GetInfoPushContentWithHttpInfo(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default);
         /// <summary>
         /// Download JavaScript
         /// </summary>
@@ -522,9 +524,10 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InfoPushContent</returns>
-        System.Threading.Tasks.Task<InfoPushContent> GetInfoPushContentAsync(string entryId, int? n = default, string? nextCursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<InfoPushContent> GetInfoPushContentAsync(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Content Shelf Results
@@ -536,9 +539,10 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InfoPushContent)</returns>
-        System.Threading.Tasks.Task<ApiResponse<InfoPushContent>> GetInfoPushContentWithHttpInfoAsync(string entryId, int? n = default, string? nextCursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<InfoPushContent>> GetInfoPushContentWithHttpInfoAsync(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Download JavaScript
         /// </summary>
@@ -2046,10 +2050,11 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <returns>InfoPushContent</returns>
-        public InfoPushContent GetInfoPushContent(string entryId, int? n = default, string? nextCursor = default)
+        public InfoPushContent GetInfoPushContent(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default)
         {
-            VRChat.API.Client.ApiResponse<InfoPushContent> localVarResponse = GetInfoPushContentWithHttpInfo(entryId, n, nextCursor);
+            VRChat.API.Client.ApiResponse<InfoPushContent> localVarResponse = GetInfoPushContentWithHttpInfo(entryId, n, nextCursor, languageCode);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetInfoPushContent", localVarResponse);
@@ -2068,8 +2073,9 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <returns>ApiResponse of InfoPushContent</returns>
-        public VRChat.API.Client.ApiResponse<InfoPushContent> GetInfoPushContentWithHttpInfo(string entryId, int? n = default, string? nextCursor = default)
+        public VRChat.API.Client.ApiResponse<InfoPushContent> GetInfoPushContentWithHttpInfo(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default)
         {
             // verify the required parameter 'entryId' is set
             if (entryId == null)
@@ -2099,6 +2105,10 @@ namespace VRChat.API.Api
             if (nextCursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "nextCursor", nextCursor));
+            }
+            if (languageCode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "languageCode", languageCode));
             }
 
             // authentication (authCookie) required
@@ -2128,11 +2138,12 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InfoPushContent</returns>
-        public async System.Threading.Tasks.Task<InfoPushContent> GetInfoPushContentAsync(string entryId, int? n = default, string? nextCursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<InfoPushContent> GetInfoPushContentAsync(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<InfoPushContent> localVarResponse = await GetInfoPushContentWithHttpInfoAsync(entryId, n, nextCursor, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<InfoPushContent> localVarResponse = await GetInfoPushContentWithHttpInfoAsync(entryId, n, nextCursor, languageCode, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetInfoPushContent", localVarResponse);
@@ -2151,9 +2162,10 @@ namespace VRChat.API.Api
         /// <param name="entryId">The ID of a &#x60;ContentShelf&#x60; entry.</param>
         /// <param name="n">The number of results to return. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
         /// <param name="nextCursor">The &#x60;nextCursor&#x60; of the previous page. Only a content source with &#x60;pagination&#x60; pages. (optional)</param>
+        /// <param name="languageCode"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InfoPushContent)</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<InfoPushContent>> GetInfoPushContentWithHttpInfoAsync(string entryId, int? n = default, string? nextCursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<InfoPushContent>> GetInfoPushContentWithHttpInfoAsync(string entryId, int? n = default, string? nextCursor = default, string? languageCode = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'entryId' is set
             if (entryId == null)
@@ -2185,6 +2197,10 @@ namespace VRChat.API.Api
             if (nextCursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "nextCursor", nextCursor));
+            }
+            if (languageCode != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(VRChat.API.Client.ClientUtils.ParameterToMultiMap("", "languageCode", languageCode));
             }
 
             // authentication (authCookie) required
