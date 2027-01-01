@@ -124,7 +124,7 @@ namespace VRChat.API.Model
         /// <summary>
         /// Gets or Sets Acknowledgements
         /// </summary>
-        [DataMember(Name = "acknowledgements", EmitDefaultValue = false)]
+        [DataMember(Name = "acknowledgements", EmitDefaultValue = true)]
         public string Acknowledgements { get; set; }
 
         /// <summary>

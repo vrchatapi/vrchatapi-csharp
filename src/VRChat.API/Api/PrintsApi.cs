@@ -23,7 +23,7 @@ namespace VRChat.API.Api
         /// Delete Print
         /// </summary>
         /// <remarks>
-        /// Returns a print.
+        /// Deletes a print. The file holding its image is not deleted with it.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -34,7 +34,7 @@ namespace VRChat.API.Api
         /// Delete Print
         /// </summary>
         /// <remarks>
-        /// Returns a print.
+        /// Deletes a print. The file holding its image is not deleted with it.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -153,7 +153,7 @@ namespace VRChat.API.Api
         /// Delete Print
         /// </summary>
         /// <remarks>
-        /// Returns a print.
+        /// Deletes a print. The file holding its image is not deleted with it.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -165,7 +165,7 @@ namespace VRChat.API.Api
         /// Delete Print
         /// </summary>
         /// <remarks>
-        /// Returns a print.
+        /// Deletes a print. The file holding its image is not deleted with it.
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -494,7 +494,7 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Delete Print Returns a print.
+        /// Delete Print Deletes a print. The file holding its image is not deleted with it.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -513,7 +513,7 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Delete Print Returns a print.
+        /// Delete Print Deletes a print. The file holding its image is not deleted with it.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -563,7 +563,7 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Delete Print Returns a print.
+        /// Delete Print Deletes a print. The file holding its image is not deleted with it.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>
@@ -583,7 +583,7 @@ namespace VRChat.API.Api
         }
 
         /// <summary>
-        /// Delete Print Returns a print.
+        /// Delete Print Deletes a print. The file holding its image is not deleted with it.
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="printId">Print ID.</param>

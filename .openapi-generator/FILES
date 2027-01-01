@@ -142,6 +142,7 @@ src/VRChat.API/Model/CurrentUser.cs
 src/VRChat.API/Model/CurrentUserLoginResponse.cs
 src/VRChat.API/Model/CurrentUserPresence.cs
 src/VRChat.API/Model/DeclineGroupInviteRequest.cs
+src/VRChat.API/Model/DeleteImpostorResult.cs
 src/VRChat.API/Model/DeveloperType.cs
 src/VRChat.API/Model/DeviceAuthApproveRequest.cs
 src/VRChat.API/Model/DeviceAuthApproveResponse.cs

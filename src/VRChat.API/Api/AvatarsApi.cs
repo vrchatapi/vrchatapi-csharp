@@ -69,8 +69,8 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
-        /// <returns></returns>
-        void DeleteImpostor(string avatarId);
+        /// <returns>DeleteImpostorResult</returns>
+        DeleteImpostorResult DeleteImpostor(string avatarId);
 
         /// <summary>
         /// Delete generated Impostor
@@ -80,8 +80,8 @@ namespace VRChat.API.Api
         /// </remarks>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> DeleteImpostorWithHttpInfo(string avatarId);
+        /// <returns>ApiResponse of DeleteImpostorResult</returns>
+        ApiResponse<DeleteImpostorResult> DeleteImpostorWithHttpInfo(string avatarId);
         /// <summary>
         /// Enqueue Impostor generation
         /// </summary>
@@ -445,8 +445,8 @@ namespace VRChat.API.Api
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task DeleteImpostorAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of DeleteImpostorResult</returns>
+        System.Threading.Tasks.Task<DeleteImpostorResult> DeleteImpostorAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete generated Impostor
@@ -457,8 +457,8 @@ namespace VRChat.API.Api
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteImpostorWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (DeleteImpostorResult)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DeleteImpostorResult>> DeleteImpostorWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Enqueue Impostor generation
         /// </summary>
@@ -1280,10 +1280,10 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
-        /// <returns></returns>
-        public void DeleteImpostor(string avatarId)
+        /// <returns>DeleteImpostorResult</returns>
+        public DeleteImpostorResult DeleteImpostor(string avatarId)
         {
-            VRChat.API.Client.ApiResponse<Object> localVarResponse = DeleteImpostorWithHttpInfo(avatarId);
+            VRChat.API.Client.ApiResponse<DeleteImpostorResult> localVarResponse = DeleteImpostorWithHttpInfo(avatarId);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteImpostor", localVarResponse);
@@ -1292,6 +1292,7 @@ namespace VRChat.API.Api
                     throw _exception;
                 }
             }
+            return localVarResponse.Data;
         }
 
         /// <summary>
@@ -1299,8 +1300,8 @@ namespace VRChat.API.Api
         /// </summary>
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        public VRChat.API.Client.ApiResponse<Object> DeleteImpostorWithHttpInfo(string avatarId)
+        /// <returns>ApiResponse of DeleteImpostorResult</returns>
+        public VRChat.API.Client.ApiResponse<DeleteImpostorResult> DeleteImpostorWithHttpInfo(string avatarId)
         {
             // verify the required parameter 'avatarId' is set
             if (avatarId == null)
@@ -1334,13 +1335,13 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = this.Client.Delete<Object>("/avatars/{avatarId}/impostor", localVarRequestOptions, this.Configuration);
+                var localVarResponse = this.Client.Delete<DeleteImpostorResult>("/avatars/{avatarId}/impostor", localVarRequestOptions, this.Configuration);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<Object>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(Object), ex.Message);
+                return new VRChat.API.Client.ApiResponse<DeleteImpostorResult>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(DeleteImpostorResult), ex.Message);
             }
         }
 
@@ -1350,10 +1351,10 @@ namespace VRChat.API.Api
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task DeleteImpostorAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of DeleteImpostorResult</returns>
+        public async System.Threading.Tasks.Task<DeleteImpostorResult> DeleteImpostorAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
         {
-            VRChat.API.Client.ApiResponse<Object> localVarResponse = await DeleteImpostorWithHttpInfoAsync(avatarId, cancellationToken).ConfigureAwait(false);
+            VRChat.API.Client.ApiResponse<DeleteImpostorResult> localVarResponse = await DeleteImpostorWithHttpInfoAsync(avatarId, cancellationToken).ConfigureAwait(false);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteImpostor", localVarResponse);
@@ -1362,6 +1363,7 @@ namespace VRChat.API.Api
                     throw _exception;
                 }
             }
+            return localVarResponse.Data;
         }
 
         /// <summary>
@@ -1370,8 +1372,8 @@ namespace VRChat.API.Api
         /// <exception cref="VRChat.API.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="avatarId">Must be a valid avatar ID.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<Object>> DeleteImpostorWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (DeleteImpostorResult)</returns>
+        public async System.Threading.Tasks.Task<VRChat.API.Client.ApiResponse<DeleteImpostorResult>> DeleteImpostorWithHttpInfoAsync(string avatarId, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'avatarId' is set
             if (avatarId == null)
@@ -1407,13 +1409,13 @@ namespace VRChat.API.Api
             // make the HTTP request
             try
             {
-                var localVarResponse = await this.AsynchronousClient.DeleteAsync<Object>("/avatars/{avatarId}/impostor", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+                var localVarResponse = await this.AsynchronousClient.DeleteAsync<DeleteImpostorResult>("/avatars/{avatarId}/impostor", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
                 return localVarResponse;
             }
             catch (VRChat.API.Client.ApiException ex)
             {
                 // Return response with error information instead of throwing
-                return new VRChat.API.Client.ApiResponse<Object>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(Object), ex.Message);
+                return new VRChat.API.Client.ApiResponse<DeleteImpostorResult>((System.Net.HttpStatusCode)ex.ErrorCode, new VRChat.API.Client.Multimap<string, string>(), default(DeleteImpostorResult), ex.Message);
             }
         }
 
